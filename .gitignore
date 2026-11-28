@@ -1,0 +1,11 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.tar.gz
+*.Rcheck/
+.DS_Store
+Rplots.pdf
+.claude/
+REVIEW.md
+CLAUDE.local.md

@@ -1,0 +1,7 @@
+^\.github$
+^\.claude$
+^REVIEW\.md$
+^protocol$
+^\.gitignore$
+^\.DS_Store$
+^CITATION\.cff$

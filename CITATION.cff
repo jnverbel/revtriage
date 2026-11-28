@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use revtriage, please cite it using the metadata below."
+type: software
+title: "revtriage: Pre-Extraction Surveillance and Updating Triage for Systematic Reviews"
+version: "0.1.0"
+date-released: "2026-11-27"
+license: MIT
+repository-code: "https://github.com/jnverbel/revtriage"
+authors:
+  - family-names: "Núñez"
+    given-names: "Javier"
+    orcid: "https://orcid.org/0009-0003-9770-4986"
