@@ -5,3 +5,6 @@
 ^\.gitignore$
 ^\.DS_Store$
 ^CITATION\.cff$
+^docs$
+^analysis$
+^referencias$

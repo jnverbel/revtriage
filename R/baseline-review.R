@@ -212,6 +212,79 @@ baseline_from_sof <- function(est,
   )
 }
 
+#' Construct a Baseline Review from Study-Level Data
+#'
+#' Builds a [baseline_review()] from the studies of the existing meta-analysis
+#' (the figures printed in a forest plot) and keeps them, so that
+#' [triage_review()] can use [p_status_change()] instead of the summary-level
+#' [p_cross_threshold()]. The pooled estimate, its standard error and `tau2`
+#' are those of a DerSimonian-Laird random-effects analysis with a Wald
+#' interval, the analysis [p_status_change()] was evaluated against.
+#'
+#' The default priors of [p_status_change()] were estimated on log odds ratios
+#' (`outcome = "binary"`) and on standardized mean differences
+#' (`outcome = "other"`). By default `outcome` is `"binary"` for `"RR"`, `"OR"`
+#' and `"RD"` and `"other"` for the remaining measures; measures other than
+#' `"OR"` and `"SMD"` are outside the data the method was evaluated on.
+#'
+#' @inheritParams p_status_change
+#' @inheritParams baseline_review
+#' @param outcome `"binary"` or `"other"`; selects the default priors of
+#'   [p_status_change()]. `NULL` (default) derives it from `measure`.
+#'
+#' @return An object of class `"baseline_review"` that additionally carries
+#'   `studies` (a data frame with `yi`, `sei` and `ni`) and `outcome`.
+#' @export
+#'
+#' @examples
+#' base <- baseline_from_studies(
+#'   yi = c(-0.42, -0.10, -0.35, 0.05, -0.28),
+#'   sei = c(0.21, 0.18, 0.30, 0.25, 0.16),
+#'   ni = c(180, 240, 90, 130, 310),
+#'   measure = "OR", search_year = 2021
+#' )
+#' base
+baseline_from_studies <- function(yi,
+                                  sei,
+                                  ni,
+                                  measure = "OR",
+                                  outcome = NULL,
+                                  decision_threshold = 0,
+                                  alpha = 0.05,
+                                  certainty = "ungraded",
+                                  search_year = NA_real_,
+                                  review_id = "review") {
+  if (!is.character(measure) || length(measure) != 1L || is.na(measure) ||
+      !(measure %in% SUPPORTED_MEASURES)) {
+    stop(sprintf("`measure` must be one of: %s.",
+                 paste(SUPPORTED_MEASURES, collapse = ", ")), call. = FALSE)
+  }
+  if (is.null(outcome)) {
+    outcome <- if (measure %in% BINARY_MEASURES) "binary" else "other"
+  } else if (!is.character(outcome) || length(outcome) != 1L || is.na(outcome) ||
+             !(outcome %in% c("binary", "other"))) {
+    stop("`outcome` must be NULL, \"binary\" or \"other\".", call. = FALSE)
+  }
+  s <- status_change_setup(yi, sei, ni, numeric(0), decision_threshold, alpha,
+                           status_change_priors(outcome))
+  base <- baseline_review(
+    yi = s$baseline$estimate,
+    se = s$baseline$se,
+    k_prev = length(s$yi),
+    n_prev = sum(s$ni),
+    measure = measure,
+    tau2 = s$baseline$tau2,
+    decision_threshold = decision_threshold,
+    alpha = alpha,
+    certainty = certainty,
+    search_year = search_year,
+    review_id = review_id
+  )
+  base$studies <- data.frame(yi = s$yi, sei = sqrt(s$vi), ni = s$ni)
+  base$outcome <- outcome
+  base
+}
+
 #' @export
 print.baseline_review <- function(x, ...) {
   cat("<baseline_review:", x$review_id, ">\n")
@@ -223,5 +296,8 @@ print.baseline_review <- function(x, ...) {
       if (x$excludes_threshold) "excludes decision threshold"
       else "includes decision threshold",
       sprintf("(threshold = %.3f)\n", x$decision_threshold))
+  if (!is.null(x$studies)) {
+    cat("  studies  : study-level data kept (outcome:", x$outcome, ")\n")
+  }
   invisible(x)
 }

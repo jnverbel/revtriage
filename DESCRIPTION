@@ -19,7 +19,14 @@ Description: Implements pre-extraction quantitative and qualitative triage for
     qualitative surveillance criteria from Shojania et al. (2007)
     <doi:10.7326/0003-4819-147-4-200708210-00179> and Garner et al. (2016)
     <doi:10.1136/bmj.i3507>, alongside a temporal-split benchmarking harness
-    that refuses overlapping calibration and evaluation windows.
+    that refuses overlapping calibration and evaluation windows. A study-level
+    probability of a change in statistical significance, in the line of Sutton
+    et al. (2009) <doi:10.1016/j.jclinepi.2008.04.005>, follows the updated
+    analysis without simulation, using the distribution of Cochran's Q of
+    Biggerstaff and Tweedie (1997)
+    <doi:10.1002/(SICI)1097-0258(19970415)16:7%3C753::AID-SIM494%3E3.0.CO;2-G>
+    and shrinkage in the manner of van Zwet, Schwab and Senn (2021)
+    <doi:10.1002/sim.9173>.
 URL: https://github.com/jnverbel/revtriage
 BugReports: https://github.com/jnverbel/revtriage/issues
 License: MIT + file LICENSE

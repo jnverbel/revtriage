@@ -40,11 +40,29 @@ fail:
   exclusion on an already-significant baseline — under both consistent
   random-effects predictive distributions (Higgins, Thompson & Spiegelhalter,
   2009) and time-lag-attenuated priors (Xing et al., 2026).
+- **Uses the existing forest plot when it is available:** `p_status_change()`
+  takes the effect, standard error and size of each study already in the
+  review, plus the sizes of the new studies, and follows the whole updated
+  analysis — including the re-estimation of the between-study variance —
+  without simulation. It accounts for uncertainty in the heterogeneity,
+  shrinks the expected effect of future studies towards the null, and allows
+  for occasional discordant evidence. Its fixed hyperparameters are returned by
+  `status_change_priors()`. This is the method under evaluation in
+  [`analysis/`](analysis/README.md).
+- **Looks beyond significance:** `p_update_changes()` reads the same
+  calculation for other changes of the updated analysis: a shift of the
+  estimate by a given share of its size, a sign reversal, and an updated
+  estimate outside the existing confidence interval.
 - **Integrates qualitative PUGs / Ottawa signals without conflating unknown with
   absent:** `triage_review()` combines `new_harm`, `pivotal_discordant`,
   `comparator_obsolete`, `scope_shift`, and completed unreported registry volume
   into four transparent priority tiers (`immediate_update`, `priority_update`,
   `watch`, `defer`), keeping unchecked `NA` criteria explicitly flagged.
+  Given a baseline built with `baseline_from_studies()` it uses
+  `p_status_change()`; given only a Summary-of-Findings baseline it falls back
+  on `p_cross_threshold()` and says so. The probability thresholds of the tiers
+  are conventions to be set by the review group, not values estimated from
+  data.
 - **Blocks calibration leakage by construction:** `temporal_split_benchmark()`
   refuses to score any evaluation cohort whose timestamps overlap or precede
   `calibration_cutoff`.
@@ -88,11 +106,41 @@ cands <- candidate_evidence(
 triage_review(base, cands)
 ```
 
-## Prospective Evaluation Protocol
+When the study-level results of the existing meta-analysis are at hand, the
+probability can be computed from them directly:
 
-`protocol/PROTOCOL-01-PROSPECTIVE.md` specifies the pre-registered prospective
-and temporal-split validation design against post-cutoff systematic review
-updates and clinical guideline surveillance decisions.
+```r
+# Five existing trials (log odds ratios) and two new trials known only by size
+p_status_change(
+  yi  = c(-0.42, -0.10, -0.35, 0.05, -0.28),
+  sei = c(0.21, 0.18, 0.30, 0.25, 0.16),
+  ni  = c(180, 240, 90, 130, 310),
+  n_new = c(400, 150),
+  outcome = "binary"
+)$p_change
+```
+
+The same studies can feed the triage itself:
+
+```r
+studies <- baseline_from_studies(
+  yi  = c(-0.42, -0.10, -0.35, 0.05, -0.28),
+  sei = c(0.21, 0.18, 0.30, 0.25, 0.16),
+  ni  = c(180, 240, 90, 130, 310),
+  measure = "OR", search_year = 2021
+)
+triage_review(studies, cands)
+```
+
+`p_update_changes()` takes the same arguments and returns the probability of
+each change (`status`, `shift`, `outside_interval`, `reversal`, `any_signal`).
+
+## Evaluation Protocol
+
+`protocol/PROTOCOL-02-FINAL-SET-EVALUATION.md` is the draft protocol for the
+evaluation of `p_status_change()` and `p_update_changes()` on a sealed set of
+Cochrane reviews. It replaces `protocol/PROTOCOL-01-PROSPECTIVE.md`, whose
+design required dual human adjudication.
 
 ## License
 

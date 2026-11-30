@@ -15,7 +15,8 @@ triage_review(
 )
 }
 \arguments{
-\item{baseline}{A \code{\link[=baseline_review]{baseline_review()}} object.}
+\item{baseline}{A \code{\link[=baseline_review]{baseline_review()}} object, preferably built with
+\code{\link[=baseline_from_studies]{baseline_from_studies()}}.}
 
 \item{candidates}{A \code{\link[=candidate_evidence]{candidate_evidence()}} object.}
 
@@ -35,13 +36,17 @@ accumulated (default \code{0.25}, motivated by empirical Cochrane update data).}
 for flagging \code{"watch"} (default \code{0.05}).}
 
 \item{sceptical_attenuation}{Shrinkage factor in \verb{(0, 1]} used for the
-time-lag-sceptical crossing calculation (default \code{0.50}).}
+time-lag-sceptical crossing calculation (default \code{0.50}). Ignored when
+\code{baseline} carries study-level data.}
 }
 \value{
 An object of class \code{"review_triage"} with \code{priority} (\code{"immediate_update"},
 \code{"priority_update"}, \code{"watch"}, or \code{"defer"}), \code{reasons},
 \code{qualitative_incomplete} (logical indicating whether any qualitative signal
-was left \code{NA}), and quantitative diagnostics.
+was left \code{NA}), \code{method} (\code{"study_level"} or \code{"summary"}), \code{p_change} (the
+probability compared with the thresholds), \code{p_change_with_unreported}, and
+further diagnostics. \code{p_cross_consistent}, \code{p_cross_sceptical} and
+\code{effective_weight_share} are \code{NA} under the study-level method.
 }
 \description{
 Evaluates whether a completed systematic review warrants updating by
@@ -49,6 +54,19 @@ combining structured qualitative triggers (Ottawa / PUGs), bidirectional
 predictive threshold-crossing probabilities under both consistent and
 time-lag-attenuated priors, relative participant/study growth, and completed
 unreported trial-registry volume.
+}
+\details{
+The probability of a change of status is computed with \code{\link[=p_status_change]{p_status_change()}}
+when \code{baseline} carries study-level data (\code{\link[=baseline_from_studies]{baseline_from_studies()}}); this is
+the method evaluated on Cochrane data. With a summary-level baseline
+(\code{\link[=baseline_review]{baseline_review()}}, \code{\link[=baseline_from_sof]{baseline_from_sof()}}) the function falls back on
+\code{\link[=p_cross_threshold]{p_cross_threshold()}}, taking the larger of its consistent and sceptical
+values. \code{\link[=p_status_change]{p_status_change()}} already shrinks new evidence towards the null,
+so no separate sceptical value exists for it.
+
+The default thresholds \code{p_priority}, \code{p_watch} and \code{n_growth_priority} are
+conventions, not values estimated from data; set them to match the capacity
+of the review group.
 }
 \examples{
 rev <- baseline_from_sof(0.78, 0.63, 0.96, k_prev = 5L, n_prev = 1200,
@@ -60,4 +78,13 @@ cands <- candidate_evidence(
   comparator_obsolete = FALSE, scope_shift = FALSE
 )
 triage_review(rev, cands)
+
+# With the studies of the existing meta-analysis (log odds ratios):
+studies <- baseline_from_studies(
+  yi = c(-0.42, -0.10, -0.35, 0.05, -0.28),
+  sei = c(0.21, 0.18, 0.30, 0.25, 0.16),
+  ni = c(180, 240, 90, 130, 310),
+  measure = "OR", search_year = 2021
+)
+triage_review(studies, cands)
 }

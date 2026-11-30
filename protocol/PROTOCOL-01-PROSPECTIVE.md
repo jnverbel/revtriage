@@ -1,6 +1,6 @@
 # Pre-Specified Protocol: Temporal-Split and Prospective Validation of `revtriage`
 
-Status: **Draft v0.1 — Freeze with SHA-256 prior to harvesting post-cutoff updates**
+Status: **Superseded by `PROTOCOL-02-FINAL-SET-EVALUATION.md`.** Draft v0.1, never registered; kept for the record.
 
 ## 1. Scientific Rationale
 

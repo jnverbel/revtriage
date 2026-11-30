@@ -6,6 +6,8 @@
 RATIO_MEASURES <- c("RR", "OR", "HR", "IRR", "ROM")
 DIFF_MEASURES  <- c("MD", "SMD", "RD")
 SUPPORTED_MEASURES <- c(RATIO_MEASURES, DIFF_MEASURES)
+# Measures whose default priors in p_status_change() are those of binary outcomes.
+BINARY_MEASURES <- c("RR", "OR", "RD")
 CERTAINTY_TIERS <- c("high", "moderate", "low", "very_low", "ungraded")
 
 is_ratio_measure <- function(measure) {
