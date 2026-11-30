@@ -25,9 +25,14 @@ committed (`analysis/data/` is git-ignored).
 | `24-out-of-time-score.R` | Out-of-time check: scores the cases once. Scripts 22 to 24 take `--open-final` for the final-set reviews (protocol, section 8d): once, after registration |
 | `25-final-evaluation.R` | The evaluation of the protocol (comparators, measures, hypotheses, usefulness, other changes, sensitivity analyses) on one set: `validation` as a rehearsal, `final` once after registration |
 | `26-shelf-life-evaluation.R` | Shelf life on one set, with the arrival model fitted on development: same two modes, once per horizon |
+| `27-out-of-time-sample.R` | Rebuilds the list of reviews with a version after the 2019 cut; with `--open-final`, the list of final-set reviews (latest version, as registered) |
+| `out-of-time-sample-final.csv` | The same list for the final-set reviews, written after registration |
+| `28-manuscript-figures.R` | Figures and descriptive table of the manuscript, from saved results |
+| `29-post-hoc-final.R` | Post hoc analyses of the saved final-set scores (review-level aggregation; where the Hartung-Knapp outcome departs from the Wald outcome). Not in the protocol |
 | `out-of-time-sample.csv` | Ordered sample of reviews with a version after the 2019 cut, for an out-of-time check |
 
-The reasoning behind each round is in `docs/` (in Spanish). The protocol for
+The reasoning behind each round is in the author's development notes (in
+Spanish, not part of the public repository). The protocol for
 the final set is `protocol/PROTOCOL-02-FINAL-SET-EVALUATION.md`.
 
 Run from the repository root:

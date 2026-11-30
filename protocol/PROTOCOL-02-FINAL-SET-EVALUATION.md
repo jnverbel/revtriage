@@ -1,12 +1,13 @@
 # Protocol: evaluation of the study-level status-change probability on a sealed set of Cochrane reviews
 
-Status: **Draft v0.5 — not registered.** Design decisions taken on 29 November
-2026. To fill at registration: the commit hash in section 6.
+Status: **Version 1.0, frozen on 29 November 2026 for registration on OSF.**
 Supersedes `PROTOCOL-01-PROSPECTIVE.md` (v0.1), whose design required dual
 human adjudication and is not feasible for this project.
 
-When frozen, this file is registered on OSF together with its SHA-256 and the
-commit of the repository. The sealed set is opened only after that.
+This file is registered on OSF together with its SHA-256. The method and the
+analysis scripts are those of commit
+`01cc137a0ac4056f9a4aec1449bbbc5c0b3c5092` of the repository. The sealed set
+is opened only after registration.
 
 ## 1. Background
 
@@ -88,7 +89,7 @@ final set has not been built: `analysis/02-build-cases.R` writes it only with
 
 ## 6. Index method
 
-`p_status_change()` as in commit `[TO FILL: commit hash at registration]`,
+`p_status_change()` as in commit `01cc137a0ac4056f9a4aec1449bbbc5c0b3c5092`,
 with the hyperparameters returned by `status_change_priors()` and the grid in
 `STATUS_GRID`. Inputs per case: effect, standard error and sample size of each
 existing study; sample sizes of the new studies; outcome type (binary for

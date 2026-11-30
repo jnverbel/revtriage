@@ -11,3 +11,9 @@ REVIEW.md
 CLAUDE.local.md
 analysis/data/
 referencias/
+manuscript/*.docx
+manuscript/*.html
+manuscript/manuscript.pdf
+manuscript/supplement.pdf
+manuscript/preprint/
+manuscript/submission/

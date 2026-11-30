@@ -137,10 +137,32 @@ each change (`status`, `shift`, `outside_interval`, `reversal`, `any_signal`).
 
 ## Evaluation Protocol
 
-`protocol/PROTOCOL-02-FINAL-SET-EVALUATION.md` is the draft protocol for the
-evaluation of `p_status_change()` and `p_update_changes()` on a sealed set of
-Cochrane reviews. It replaces `protocol/PROTOCOL-01-PROSPECTIVE.md`, whose
+`protocol/PROTOCOL-02-FINAL-SET-EVALUATION.md` is the protocol (version 1.0)
+for the evaluation of `p_status_change()` and `p_update_changes()` on a sealed
+set of Cochrane reviews. It was registered on OSF on 29 November 2026
+(<https://osf.io/n28ah>, under embargo until the preprint) and must not be
+edited: the registration carries its SHA-256. It replaces `protocol/PROTOCOL-01-PROSPECTIVE.md`, whose
 design required dual human adjudication.
+
+## Manuscript
+
+`manuscript/` holds the draft of the paper that reports the method and its
+evaluation (text, supplement and figures). The figures are rebuilt from saved
+results with `Rscript analysis/28-manuscript-figures.R`.
+
+## Provenance of the registered code
+
+The protocol of the final evaluation was registered on the Open Science
+Framework (<https://osf.io/n28ah>) with the SHA-256 of
+`protocol/PROTOCOL-02-FINAL-SET-EVALUATION.md`
+(`ab184f2d4e84e3e8263dc2b8a4be624a6b9a97d397c1ba20bdcb941461cd2490`) and the
+commit of the code in the author's private development repository
+(`01cc137a0ac4056f9a4aec1449bbbc5c0b3c5092`). This public repository carries
+that snapshot as its second commit, without the development notes, so the
+commit identifier differs; the content can be checked with the Git tree of
+the package code, which is independent of history:
+`git rev-parse <commit>:R` gives `80862860a18095f471ba91f5be5453fd1751004c`
+both for the registered snapshot and for the current version.
 
 ## License
 
