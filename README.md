@@ -146,6 +146,13 @@ design required dual human adjudication.
 
 ## Manuscript
 
+The method and its evaluation are described in a preprint (not peer
+reviewed), archived on Zenodo under CC BY 4.0:
+
+> Núñez, J. (2026). *Predicting whether an update will change the statistical
+> significance of a meta-analysis: development and registered validation in
+> Cochrane reviews.* Zenodo. <https://doi.org/10.5281/zenodo.24684314>
+
 `manuscript/` holds the draft of the paper that reports the method and its
 evaluation (text, supplement and figures). The figures are rebuilt from saved
 results with `Rscript analysis/28-manuscript-figures.R`.
