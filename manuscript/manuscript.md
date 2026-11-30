@@ -88,6 +88,15 @@ a change of the review's stated conclusions from features of the review and
 its update, with AUCs between 0.71 and 0.80 in samples of up to 256 review
 pairs [6, 7].
 
+In an earlier preprint we implemented the five statistical signals for
+updating published between 1999 and 2007 and replayed them on longitudinal
+meta-analyses and on consecutive versions of Cochrane reviews [8]. Two of its
+findings motivate the present work. The method of Sutton et al., which is
+defined only for non-significant meta-analyses, could not be applied in 12 of
+17 longitudinal reviews, most of which were already significant. And the
+three signals that could be tested against recorded changes of conclusions
+had a sensitivity of at most 0.21.
+
 What is missing is a version of the Sutton quantity that (a) is defined
 whatever the current significance of the meta-analysis, (b) does not treat the
 heterogeneity variance as known, which matters because almost half of Cochrane
@@ -104,14 +113,14 @@ new studies exists? We call the answer the shelf life of the meta-analysis.
 The evaluation followed a protocol registered on the Open Science Framework
 before the final set of reviews was opened (<https://osf.io/n28ah>, version
 1.0, 29 November 2026). Section 2.11 lists what had been seen before
-registration. Reporting follows TRIPOD [8] (Supplement S3).
+registration. Reporting follows TRIPOD [9] (Supplement S3).
 
 ### 2.1 The quantity
 
 An existing random-effects meta-analysis has $k \ge 2$ studies with effects
 $y_i$, standard errors $s_i$ and sample sizes $n_i$. Its pooled estimate
 $\hat\mu_0$ and standard error come from the DerSimonian-Laird
-method [9], and its status is whether the Wald interval
+method [10], and its status is whether the Wald interval
 $\hat\mu_0 \pm z_{1-\alpha/2}\,\mathrm{se}(\hat\mu_0)$ excludes a threshold
 $\theta_0$ (the null value unless stated). A search has identified $m$ new
 studies, of which only the sample sizes $n^*_1,\dots,n^*_m$ are known. The
@@ -131,11 +140,11 @@ variance. The true between-study variance $\tau^2$ is expressed as the true
 proportion $\rho = \tau^2/(\tau^2 + s^2)$, which receives a Beta prior. Its
 likelihood is that of Cochran's $Q$, approximated by a gamma distribution
 matched to the exact mean and variance of $Q$ given
-$\tau^2$ [10]. The posterior of $\rho$ is evaluated on 30 points.
+$\tau^2$ [11]. The posterior of $\rho$ is evaluated on 30 points.
 
 *True effect.* Given $\tau^2$, the generalised least-squares estimate
 $\hat\mu(\tau^2)$ has variance $v(\tau^2)$. Following the construction that
-van Zwet, Schwab and Senn applied to single trials [11], the
+van Zwet, Schwab and Senn applied to single trials [12], the
 signal-to-noise ratio of the true pooled effect has a zero-mean mixture of
 three normal distributions as prior, here applied to pooled estimates. The
 posterior of the true effect is then a normal mixture that shrinks
@@ -227,7 +236,7 @@ horizon was observed, and meta-analyses that received no new study are kept.
 
 *Source.* The study-level data of the Cochrane Database of Systematic Reviews
 compiled by Schwab, Kreiliger and Held: reviews selected on 11 November 2019,
-CC-BY 4.0 [12]. After excluding studies without a finite effect, standard
+CC-BY 4.0 [13]. After excluding studies without a finite effect, standard
 error, publication year or sample size, 404,475 study records from 6,307
 reviews and 120,237 meta-analyses remained. Effects are log odds ratios for
 binary outcomes, standardised mean differences for continuous outcomes, and
@@ -311,13 +320,13 @@ of whole reviews; differences between methods were bootstrapped jointly.
   out-of-time evaluation of final-set reviews.
 
 Five sensitivity analyses were pre-specified: the Hartung-Knapp-Sidik-Jonkman
-interval [13] instead of the Wald interval; update windows of 3 and 10
+interval [14] instead of the Wald interval; update windows of 3 and 10
 years; at least five existing studies; outcome type and number of new studies;
 and meta-analyses of randomised trials only.
 
 ### 2.10 Simulation study
 
-A simulation study, planned with the ADEMP framework [14], asked whether
+A simulation study, planned with the ADEMP framework [15], asked whether
 the probability is accurate when the data are generated as the method assumes
 and how it degrades when they are not. It crossed 3, 6 and 15 existing
 studies, a true $I^2$ of 0, 0.3 and 0.6 and 1 or 3 new studies with ten data
@@ -854,7 +863,7 @@ agency, commercial or not-for-profit sectors.
 **Ethics statement.** The study used published aggregate data from
 systematic reviews; no ethical approval was required.
 
-**Data availability statement.** The source data are public [12]. The R
+**Data availability statement.** The source data are public [13]. The R
 package, the analysis scripts and the derived tables are available at
 <https://github.com/jnverbel/revtriage> under the MIT licence. The registered
 protocol and its time stamp are at <https://osf.io/n28ah>. The analysis data
@@ -873,10 +882,11 @@ and the scripts that read the files are provided.
 5. Takwoingi Y, Hopewell S, Tovey D, Sutton AJ. A multicomponent decision tool for prioritising the updating of systematic reviews. *BMJ* 2013;347:f7191. doi:10.1136/bmj.f7191
 6. Bashir R, Surian D, Dunn AG. The risk of conclusion change in systematic review updates can be estimated by learning from a database of published examples. *J Clin Epidemiol* 2019;110:42-49. doi:10.1016/j.jclinepi.2019.02.015
 7. Bashir R, Dunn AG, Surian D. A rule-based approach for automatically extracting data from systematic reviews and their updates to model the risk of conclusion change. *Res Synth Methods* 2021;12:216-225. doi:10.1002/jrsm.1473
-8. Collins GS, Reitsma JB, Altman DG, Moons KGM. Transparent reporting of a multivariable prediction model for individual prognosis or diagnosis (TRIPOD): the TRIPOD statement. *BMJ* 2015;350:g7594. doi:10.1136/bmj.g7594
-9. DerSimonian R, Laird N. Meta-analysis in clinical trials. *Control Clin Trials* 1986;7:177-188. doi:10.1016/0197-2456(86)90046-2
-10. Biggerstaff BJ, Tweedie RL. Incorporating variability in estimates of heterogeneity in the random effects model in meta-analysis. *Stat Med* 1997;16:753-768.
-11. van Zwet E, Schwab S, Senn S. The statistical properties of RCTs and a proposal for shrinkage. *Stat Med* 2021;40:6107-6117. doi:10.1002/sim.9173
-12. Schwab S, Kreiliger G, Held L. Assessing treatment effects and publication bias across different specialties in medicine: a meta-epidemiological study. *BMJ Open* 2021;11:e045942. doi:10.1136/bmjopen-2020-045942. Data: <https://osf.io/xjv9g/>.
-13. IntHout J, Ioannidis JPA, Borm GF. The Hartung-Knapp-Sidik-Jonkman method for random effects meta-analysis is straightforward and considerably outperforms the standard DerSimonian-Laird method. *BMC Med Res Methodol* 2014;14:25. doi:10.1186/1471-2288-14-25
-14. Morris TP, White IR, Crowther MJ. Using simulation studies to evaluate statistical methods. *Stat Med* 2019;38:2074-2102. doi:10.1002/sim.8086
+8. Núñez J. Five published signals for updating meta-analyses, applied and evaluated: an exploratory and confirmatory study of when they work and when they can be used at all. Preprint. Zenodo; 2026. doi:10.5281/zenodo.22050351
+9. Collins GS, Reitsma JB, Altman DG, Moons KGM. Transparent reporting of a multivariable prediction model for individual prognosis or diagnosis (TRIPOD): the TRIPOD statement. *BMJ* 2015;350:g7594. doi:10.1136/bmj.g7594
+10. DerSimonian R, Laird N. Meta-analysis in clinical trials. *Control Clin Trials* 1986;7:177-188. doi:10.1016/0197-2456(86)90046-2
+11. Biggerstaff BJ, Tweedie RL. Incorporating variability in estimates of heterogeneity in the random effects model in meta-analysis. *Stat Med* 1997;16:753-768.
+12. van Zwet E, Schwab S, Senn S. The statistical properties of RCTs and a proposal for shrinkage. *Stat Med* 2021;40:6107-6117. doi:10.1002/sim.9173
+13. Schwab S, Kreiliger G, Held L. Assessing treatment effects and publication bias across different specialties in medicine: a meta-epidemiological study. *BMJ Open* 2021;11:e045942. doi:10.1136/bmjopen-2020-045942. Data: <https://osf.io/xjv9g/>.
+14. IntHout J, Ioannidis JPA, Borm GF. The Hartung-Knapp-Sidik-Jonkman method for random effects meta-analysis is straightforward and considerably outperforms the standard DerSimonian-Laird method. *BMC Med Res Methodol* 2014;14:25. doi:10.1186/1471-2288-14-25
+15. Morris TP, White IR, Crowther MJ. Using simulation studies to evaluate statistical methods. *Stat Med* 2019;38:2074-2102. doi:10.1002/sim.8086
