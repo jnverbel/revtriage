@@ -1,6 +1,6 @@
 # Supplementary material
 
-Preprint, version 1, 30 November 2026.
+Preprint, version 2, 30 November 2026.
 
 ## S1. Hyperparameters fixed in the software
 

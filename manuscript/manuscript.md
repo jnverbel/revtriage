@@ -5,7 +5,7 @@ Javier Núñez
 Independent researcher, Colombia. ORCID 0009-0003-9770-4986.
 Correspondence: jnverbel@gmail.com
 
-Preprint, version 1, 30 November 2026. Not peer reviewed.
+Preprint, version 2, 30 November 2026. Not peer reviewed. Version 2 adds the time zone of the registration, shortens the highlights and adds a Spanish translation; no result changed.
 
 ---
 
@@ -39,25 +39,20 @@ heterogeneity; research prioritisation; living systematic reviews.
 
 ## Highlights
 
-**What is already known.** Whether a review needs updating depends, among
-other things, on whether new evidence would change its result. Sutton et al.
-(2009) estimated the probability of a change of significance by simulation,
-in 12 reviews; Takwoingi et al. (2013) fitted a prediction equation on 65.
-Neither has been validated at scale.
+**What is already known**
 
-**What is new.** A deterministic, simulation-free version of that probability that takes the
-existing meta-analysis study by study, carries the uncertainty of the
-heterogeneity, works in both directions (gaining and losing significance),
-and has no parameter fitted to the change of significance. It was evaluated under a registered
-protocol on a sealed set of 941 Cochrane reviews, against later versions of
-the same reviews, and in a simulation study of 198 scenarios. The same
-calculation gives the probability of a change within a horizon when no search
-has been done.
+- Whether a review needs updating depends partly on whether new studies would change its result.
+- Two tools address this, a simulated probability (2009) and a prediction equation (2013); neither was validated at scale.
 
-**Potential impact for Research Synthesis Methods readers.** Review groups can compute the probability
-from a published forest plot and a list of candidate studies with their sample
-sizes, before any data extraction, and use it to rank a portfolio. The paper
-states where it should not be used.
+**What is new**
+
+- A simulation-free probability that new studies, known only by their sizes, change the statistical significance of a meta-analysis, in both directions and with uncertain heterogeneity.
+- It was evaluated under a registered protocol on 941 sealed Cochrane reviews, forward in time and by simulation; all four hypotheses were met.
+
+**Potential impact for RSM readers outside the authors' field**
+
+- Review groups can rank update priorities from a forest plot and a list of new studies, before any data extraction.
+- The paper states where the method fails: it does not predict changed conclusions and does not apply to Hartung-Knapp intervals.
 
 ---
 
@@ -832,7 +827,8 @@ we could simulate; it is not a prediction of changed conclusions.
 ## Declarations
 
 **Registration.** Open Science Framework, <https://osf.io/n28ah>, registered
-29 November 2026 before the final set was built.
+29 November 2026 at 20:19 local time (UTC-5; 30 November, 01:19 UTC), before
+the final set was built.
 
 **Analyses outside the protocol.** The out-of-time check on development and
 validation reviews (section 3.7) and the post hoc analyses of section 3.9.

@@ -6,6 +6,8 @@ Borrador del artículo, en inglés (el idioma de la revista de destino,
 - `manuscript.md`: texto, con las tablas y las figuras enlazadas.
 - `supplement.md`: material suplementario (hiperparámetros, flujo de la prueba
   hacia adelante, lista TRIPOD).
+- `manuscript-es.md` y `supplement-es.md`: traducción del autor al español. La
+  versión de referencia es la inglesa; todo cambio se hace primero allí.
 - `figures/`: figuras en PNG (300 ppp) y PDF. Se regeneran con
   `Rscript analysis/28-manuscript-figures.R`, que solo lee resultados ya
   guardados.

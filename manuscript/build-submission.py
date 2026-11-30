@@ -1,7 +1,8 @@
 """Build the files for journal submission from manuscript.md.
 
 Writes, in manuscript/submission/ (not versioned): the main document in Word
-without embedded figures and with the figure legends at the end, the
+without embedded figures, with the figure legends at the end and each table
+on its own page after the references, the
 supplement and the cover letter in Word, and each figure as NunezFigN.pdf and
 .png. Run from the repository root:  python3 manuscript/build-submission.py
 """
@@ -28,9 +29,19 @@ def take(match):
     return ""
 text, n = re.subn(r"^\*\*Figure \d\. .*?\n\n", take, text, flags=re.M | re.S)
 assert n == 6, n
+# The journal wants every table on its own page after the reference list.
+tables = []
+def take_table(match):
+    tables.append(match.group(0).strip())
+    return ""
+text, n = re.subn(r"^\*\*Table \d\. (?:(?!\*\*)[\s\S])*\*\*\n\n(?:\|.*\n)+\n?", take_table, text, flags=re.M)
+assert n == 9, n
+assert not re.search(r"^\|", text, flags=re.M), "a table was left in the main text"
+PAGE = '```{=openxml}\n<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n```'
 marker = "---\n\n## References"
 assert text.count(marker) == 1
 text = text.replace(marker, "## Figure legends\n\n" + "\n\n".join(legends) + "\n\n" + marker)
+text = text.rstrip() + "\n\n" + "".join(PAGE + "\n\n" + t + "\n\n" for t in tables)
 
 main = out / "manuscript-submission.md"
 main.write_text(text, encoding="utf-8")
