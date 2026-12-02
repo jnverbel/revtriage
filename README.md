@@ -157,6 +157,26 @@ reviewed), archived on Zenodo under CC BY 4.0:
 evaluation (text, supplement and figures). The figures are rebuilt from saved
 results with `Rscript analysis/28-manuscript-figures.R`.
 
+A second preprint extends the calculation to the analysis that Cochrane
+recommends today (not peer reviewed; CC BY 4.0):
+
+> Núñez, J. (2026). *Predicting a change of statistical significance when
+> meta-analyses are updated under restricted maximum likelihood and the
+> Hartung-Knapp-Sidik-Jonkman interval: a registered evaluation in Cochrane
+> reviews.* Zenodo. <https://doi.org/10.5281/zenodo.24763824>
+
+The code of version 0.2.0 is archived on Zenodo:
+<https://doi.org/10.5281/zenodo.24763831>.
+
+`manuscript-03/` holds the paper that preprint reports: the calculation extended
+to restricted maximum likelihood and Cochrane's rule for the
+Hartung-Knapp-Sidik-Jonkman interval, evaluated under
+`protocol/PROTOCOL-03-ANALYSIS-RULE.md` (registered on OSF,
+<https://osf.io/uprbg>, frozen: it must not be edited). Its figures and tables
+are rebuilt from saved results with
+`Rscript analysis/44-manuscript-figures-rule.R`, and its supplement with
+`python3 manuscript-03/build-supplement.py`.
+
 ## Provenance of the registered code
 
 The protocol of the final evaluation was registered on the Open Science
@@ -170,6 +190,17 @@ commit identifier differs; the content can be checked with the Git tree of
 the package code, which is independent of history:
 `git rev-parse <commit>:R` gives `80862860a18095f471ba91f5be5453fd1751004c`
 both for the registered snapshot and for the current version.
+
+The protocol of the extension to restricted maximum likelihood and Cochrane's
+interval rule was registered on the Open Science Framework
+(<https://osf.io/uprbg>) on 1 December 2026 with the SHA-256 of
+`protocol/PROTOCOL-03-ANALYSIS-RULE.md`
+(`ec7b279e16e1ea077a2c3f02d0858b19c4081d8cb98654b483cb02800adefd1c`) and the
+commit of the method and scripts in the author's private development
+repository (`f42cb33e351ec0a97e397be7928f2fa07c1798d4`). The commit
+identifiers of this public repository differ, as above; the Git tree of the
+package code at the registered commit, `git rev-parse <commit>:R`, is
+`35bd0a96d58fa7636f8ddeff7267a7951c499e27`, and it is that of the version evaluated.
 
 ## License
 

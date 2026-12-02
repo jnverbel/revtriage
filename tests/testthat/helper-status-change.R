@@ -17,25 +17,51 @@ random_meta <- function() {
   )
 }
 
+# Restricted maximum likelihood by direct maximisation of the restricted
+# likelihood (coarse grid, then a one-dimensional search around its best
+# point): independent of the solver of the package.
+reml_by_search <- function(y, v) {
+  restricted <- function(tau2) {
+    w <- 1 / (v + tau2); mu <- sum(w * y) / sum(w)
+    -(sum(log(v + tau2)) + log(sum(w)) + sum(w * (y - mu)^2)) / 2
+  }
+  grid <- c(0, exp(seq(log(1e-7), log(1e4), length.out = 80)) * mean(v))
+  ll <- vapply(grid, restricted, 0)
+  j <- which.max(ll)
+  if (j == 1L && ll[1] >= restricted(grid[2] / 100)) return(0)
+  stats::optimize(restricted, c(grid[max(j - 1L, 1L)], grid[min(j + 1L, length(grid))]),
+                  maximum = TRUE, tol = 1e-10)$maximum
+}
+
 # Brute-force simulation of the model stated in the documentation, written
 # independently of the numerical integral: every study is drawn and the update
-# is re-analysed with DerSimonian-Laird.
+# is re-analysed in full (DerSimonian-Laird or restricted maximum likelihood;
+# Wald-type interval, Hartung-Knapp-Sidik-Jonkman interval, or Cochrane's
+# decision tree between them).
 # `event(estimate, se)` gives the events of one updated analysis; the default
 # is the change of threshold-exclusion status.
 simulate_status_change <- function(yi, sei, ni, n_new, priors, reps, threshold = 0,
-                                   event = NULL) {
-  z <- stats::qnorm(0.975)
+                                   event = NULL, estimator = "DL", interval = "wald",
+                                   alpha = 0.05) {
+  z <- stats::qnorm(1 - alpha / 2)
   vi <- sei^2; k <- length(yi); m <- length(n_new)
+  # Estimate, standard error and critical value of one analysis.
   dl <- function(y, v) {
+    n <- length(y)
     w <- 1 / v
     q <- sum(w * (y - sum(w * y) / sum(w))^2)
-    tau2 <- max(0, (q - (length(y) - 1)) / (sum(w) - sum(w^2) / sum(w)))
+    tau2 <- max(0, (q - (n - 1)) / (sum(w) - sum(w^2) / sum(w)))
+    if (estimator == "REML") tau2 <- reml_by_search(y, v)
     wr <- 1 / (v + tau2)
-    c(sum(wr * y) / sum(wr), 1 / sqrt(sum(wr)))
+    est <- sum(wr * y) / sum(wr)
+    if (interval == "hksj" || (interval == "cochrane" && tau2 > 0 && n > 2)) {
+      return(c(est, sqrt(sum(wr * (y - est)^2) / (n - 1) / sum(wr)), stats::qt(1 - alpha / 2, n - 1)))
+    }
+    c(est, 1 / sqrt(sum(wr)), z)
   }
-  sig <- function(a) abs(a[1] - threshold) > z * a[2]
+  sig <- function(a) abs(a[1] - threshold) > a[3] * a[2]
   sig0 <- sig(dl(yi, vi))
-  if (is.null(event)) event <- function(est, se) sig(c(est, se)) != sig0
+  custom <- !is.null(event)
   w <- 1 / vi; w_sum <- sum(w)
   q <- max(sum(w * (yi - sum(w * yi) / w_sum)^2), 1e-6)
   c0 <- w_sum - sum(w^2) / w_sum
@@ -66,7 +92,7 @@ simulate_status_change <- function(yi, sei, ni, n_new, priors, reps, threshold =
         stats::rnorm(1, 0, priors$discordant[[2]] * sd_pooled)
     }
     upd <- dl(c(yi, y_new), c(vi, v_new))
-    ev <- event(upd[1], upd[2])
+    ev <- if (custom) event(upd[1], upd[2]) else sig(upd) != sig0
     if (is.null(changed)) changed <- matrix(FALSE, reps, length(ev))
     changed[b, ] <- ev
   }

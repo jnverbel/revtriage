@@ -1,7 +1,7 @@
 Package: revtriage
 Type: Package
 Title: Pre-Extraction Surveillance and Updating Triage for Systematic Reviews
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: person("Javier", "Núñez", email = "jnverbel@gmail.com", role = c("aut", "cre"),
                   comment = c(ORCID = "0009-0003-9770-4986"))
 Description: Implements pre-extraction quantitative and qualitative triage for

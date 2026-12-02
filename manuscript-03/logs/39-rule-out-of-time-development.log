@@ -1,0 +1,203 @@
+commit 8b91c40ed8ca43c090e69255d491b807a7a5f9a9, with uncommitted changes
+REHEARSAL on development reviews: their 2019 data were used to design the method.
+development reviews: 600 cases from 173 reviews
+a subset, to rehearse the groups: reviews with an even hash: 252 cases from 75 reviews
+
+===== REML with Cochrane's decision tree (PRIMARY); development reviews; outcome as modelled =====
+600 cases, 92 status changes (15.3%); baseline excludes the null in 184 (30.7%)
+AUC: calculation 0.876 (0.837 to 0.912); logistic 0.837; forest 0.859; published method 0.762; closeness 0.679
+difference in AUC: against logistic 0.039 (0.010 to 0.068); against forest 0.017 (0.000 to 0.034); against published 0.114 (0.070 to 0.163)
+AUC by direction: gain 0.894 (0.857 to 0.927); lose 0.746 (0.615 to 0.861)
+Brier: calculation 0.0909; logistic 0.0966; forest 0.0954
+decile error: calculation 0.021; logistic 0.024; forest 0.037
+predicted minus observed: gain -0.011 (-0.046 to 0.021) (n 416); lose 0.013 (-0.029 to 0.051) (n 184)
+calibration slope, for completeness (floor 1e-4): gain 0.93; lose 0.54
+predicted minus observed, all cases: -0.004 (-0.029 to 0.020)
+fifths, predicted/observed:  0.00/0.00 0.01/0.03 0.06/0.07 0.19/0.16 0.49/0.52 
+hypothesis H5 (beats the logistic model, calibration-in-the-large within 3 points): TRUE
+
+===== REML with Cochrane's decision tree (PRIMARY); development reviews; outcome as published =====
+600 cases, 95 status changes (15.8%); baseline excludes the null in 184 (30.7%)
+AUC: calculation 0.866 (0.826 to 0.901); logistic 0.824; forest 0.844; published method 0.771; closeness 0.652
+difference in AUC: against logistic 0.042 (0.014 to 0.071); against forest 0.022 (0.006 to 0.040); against published 0.095 (0.051 to 0.144)
+AUC by direction: gain 0.873 (0.831 to 0.910); lose 0.754 (0.613 to 0.873)
+Brier: calculation 0.0972; logistic 0.1030; forest 0.1007
+decile error: calculation 0.020; logistic 0.022; forest 0.027
+predicted minus observed: gain -0.026 (-0.066 to 0.009) (n 416); lose 0.030 (-0.008 to 0.064) (n 184)
+calibration slope, for completeness (floor 1e-4): gain 0.76; lose 0.57
+predicted minus observed, all cases: -0.009 (-0.037 to 0.017)
+fifths, predicted/observed:  0.00/0.00 0.01/0.03 0.06/0.07 0.19/0.18 0.49/0.51 
+
+===== REML with Cochrane's decision tree (PRIMARY); a subset, to rehearse the groups: reviews with an even hash; outcome as modelled =====
+252 cases, 37 status changes (14.7%); baseline excludes the null in 82 (32.5%)
+AUC: calculation 0.894 (0.831 to 0.943); logistic 0.887; forest 0.899; published method 0.788; closeness 0.713
+difference in AUC: against logistic 0.007 (-0.051 to 0.061); against forest -0.004 (-0.038 to 0.022); against published 0.107 (0.029 to 0.186)
+AUC by direction: gain 0.890 (0.823 to 0.943); lose 0.792 (0.476 to 0.967)
+Brier: calculation 0.0867; logistic 0.0832; forest 0.0859
+decile error: calculation 0.029; logistic 0.031; forest 0.041
+predicted minus observed: gain -0.000 (-0.068 to 0.062) (n 170); lose 0.026 (-0.030 to 0.073) (n 82)
+calibration slope, for completeness (floor 1e-4): gain 0.90; lose 0.66
+predicted minus observed, all cases: 0.008 (-0.038 to 0.051)
+fifths, predicted/observed:  0.00/0.00 0.01/0.02 0.05/0.02 0.19/0.22 0.52/0.47 
+
+===== REML with Cochrane's decision tree (PRIMARY); a subset, to rehearse the groups: reviews with an even hash; outcome as published =====
+252 cases, 39 status changes (15.5%); baseline excludes the null in 82 (32.5%)
+AUC: calculation 0.873 (0.807 to 0.922); logistic 0.840; forest 0.852; published method 0.794; closeness 0.646
+difference in AUC: against logistic 0.032 (-0.017 to 0.086); against forest 0.020 (-0.008 to 0.058); against published 0.078 (-0.002 to 0.158)
+AUC by direction: gain 0.844 (0.762 to 0.907); lose 0.944 (0.879 to 0.989)
+Brier: calculation 0.0988; logistic 0.0984; forest 0.0974
+decile error: calculation 0.038; logistic 0.028; forest 0.045
+predicted minus observed: gain -0.024 (-0.109 to 0.050) (n 170); lose 0.050 (0.013 to 0.090) (n 82)
+calibration slope, for completeness (floor 1e-4): gain 0.59; lose 1.78
+predicted minus observed, all cases: 0.000 (-0.056 to 0.049)
+fifths, predicted/observed:  0.00/0.00 0.01/0.02 0.05/0.04 0.19/0.24 0.52/0.47 
+
+===== REML with the Wald-type interval; development reviews; outcome as modelled =====
+600 cases, 89 status changes (14.8%); baseline excludes the null in 225 (37.5%)
+AUC: calculation 0.860 (0.813 to 0.896); logistic 0.826; forest 0.844; published method 0.839; closeness 0.746
+difference in AUC: against logistic 0.034 (0.008 to 0.060); against forest 0.016 (-0.003 to 0.037); against published 0.020 (0.000 to 0.041)
+AUC by direction: gain 0.866 (0.819 to 0.906); lose 0.786 (0.688 to 0.878)
+Brier: calculation 0.0939; logistic 0.1003; forest 0.0969
+decile error: calculation 0.028; logistic 0.029; forest 0.030
+predicted minus observed: gain -0.013 (-0.055 to 0.025) (n 375); lose 0.017 (-0.022 to 0.050) (n 225)
+calibration slope, for completeness (floor 1e-4): gain 0.96; lose 0.71
+predicted minus observed, all cases: -0.002 (-0.030 to 0.024)
+fifths, predicted/observed:  0.00/0.00 0.01/0.02 0.07/0.11 0.20/0.14 0.45/0.47 
+
+===== REML with the Wald-type interval; development reviews; outcome as published =====
+600 cases, 94 status changes (15.7%); baseline excludes the null in 225 (37.5%)
+AUC: calculation 0.853 (0.804 to 0.892); logistic 0.818; forest 0.834; published method 0.828; closeness 0.743
+difference in AUC: against logistic 0.035 (0.008 to 0.064); against forest 0.019 (-0.001 to 0.040); against published 0.025 (0.006 to 0.043)
+AUC by direction: gain 0.853 (0.801 to 0.897); lose 0.796 (0.689 to 0.893)
+Brier: calculation 0.0988; logistic 0.1035; forest 0.1012
+decile error: calculation 0.026; logistic 0.030; forest 0.032
+predicted minus observed: gain -0.027 (-0.071 to 0.013) (n 375); lose 0.017 (-0.023 to 0.048) (n 225)
+calibration slope, for completeness (floor 1e-4): gain 0.82; lose 0.74
+predicted minus observed, all cases: -0.010 (-0.040 to 0.015)
+fifths, predicted/observed:  0.00/0.00 0.01/0.03 0.07/0.10 0.20/0.17 0.45/0.48 
+
+===== REML with the Wald-type interval; a subset, to rehearse the groups: reviews with an even hash; outcome as modelled =====
+252 cases, 33 status changes (13.1%); baseline excludes the null in 102 (40.5%)
+AUC: calculation 0.853 (0.792 to 0.907); logistic 0.815; forest 0.849; published method 0.832; closeness 0.718
+difference in AUC: against logistic 0.038 (-0.005 to 0.087); against forest 0.004 (-0.027 to 0.040); against published 0.021 (-0.009 to 0.062)
+AUC by direction: gain 0.846 (0.775 to 0.907); lose 0.722 (0.486 to 0.906)
+Brier: calculation 0.0918; logistic 0.0978; forest 0.0910
+decile error: calculation 0.028; logistic 0.049; forest 0.033
+predicted minus observed: gain 0.001 (-0.076 to 0.069) (n 150); lose 0.025 (-0.023 to 0.066) (n 102)
+calibration slope, for completeness (floor 1e-4): gain 0.87; lose 0.47
+predicted minus observed, all cases: 0.011 (-0.037 to 0.053)
+fifths, predicted/observed:  0.00/0.00 0.01/0.02 0.06/0.06 0.19/0.14 0.44/0.43 
+
+===== REML with the Wald-type interval; a subset, to rehearse the groups: reviews with an even hash; outcome as published =====
+252 cases, 41 status changes (16.3%); baseline excludes the null in 102 (40.5%)
+AUC: calculation 0.859 (0.796 to 0.915); logistic 0.821; forest 0.845; published method 0.835; closeness 0.736
+difference in AUC: against logistic 0.037 (-0.010 to 0.095); against forest 0.014 (-0.015 to 0.045); against published 0.024 (-0.004 to 0.059)
+AUC by direction: gain 0.829 (0.753 to 0.900); lose 0.868 (0.728 to 0.954)
+Brier: calculation 0.1032; logistic 0.1077; forest 0.1039
+decile error: calculation 0.035; logistic 0.047; forest 0.033
+predicted minus observed: gain -0.052 (-0.144 to 0.022) (n 150); lose 0.025 (-0.018 to 0.064) (n 102)
+calibration slope, for completeness (floor 1e-4): gain 0.66; lose 1.05
+predicted minus observed, all cases: -0.021 (-0.075 to 0.023)
+fifths, predicted/observed:  0.00/0.00 0.01/0.04 0.06/0.06 0.19/0.18 0.44/0.53 
+
+===== REML with the HKSJ interval in every analysis; development reviews; outcome as modelled =====
+600 cases, 95 status changes (15.8%); baseline excludes the null in 183 (30.5%)
+AUC: calculation 0.885 (0.848 to 0.918); logistic 0.854; forest 0.868; published method 0.765; closeness 0.686
+difference in AUC: against logistic 0.031 (0.001 to 0.064); against forest 0.017 (0.001 to 0.034); against published 0.120 (0.076 to 0.169)
+AUC by direction: gain 0.897 (0.863 to 0.930); lose 0.817 (0.709 to 0.909)
+Brier: calculation 0.0911; logistic 0.0952; forest 0.0958
+decile error: calculation 0.019; logistic 0.011; forest 0.038
+predicted minus observed: gain 0.001 (-0.035 to 0.035) (n 417); lose 0.001 (-0.043 to 0.041) (n 183)
+calibration slope, for completeness (floor 1e-4): gain 0.91; lose 0.75
+predicted minus observed, all cases: 0.001 (-0.026 to 0.028)
+fifths, predicted/observed:  0.00/0.00 0.01/0.03 0.05/0.06 0.21/0.17 0.53/0.53 
+
+===== REML with the HKSJ interval in every analysis; development reviews; outcome as published =====
+600 cases, 104 status changes (17.3%); baseline excludes the null in 183 (30.5%)
+AUC: calculation 0.863 (0.824 to 0.899); logistic 0.823; forest 0.841; published method 0.770; closeness 0.643
+difference in AUC: against logistic 0.040 (0.010 to 0.074); against forest 0.022 (0.007 to 0.038); against published 0.093 (0.051 to 0.138)
+AUC by direction: gain 0.863 (0.823 to 0.900); lose 0.841 (0.732 to 0.929)
+Brier: calculation 0.1027; logistic 0.1087; forest 0.1067
+decile error: calculation 0.024; logistic 0.023; forest 0.028
+predicted minus observed: gain -0.025 (-0.067 to 0.014) (n 417); lose 0.012 (-0.031 to 0.051) (n 183)
+calibration slope, for completeness (floor 1e-4): gain 0.60; lose 0.87
+predicted minus observed, all cases: -0.014 (-0.043 to 0.016)
+fifths, predicted/observed:  0.00/0.01 0.01/0.03 0.05/0.07 0.21/0.23 0.53/0.53 
+
+===== REML with the HKSJ interval in every analysis; a subset, to rehearse the groups: reviews with an even hash; outcome as modelled =====
+252 cases, 36 status changes (14.3%); baseline excludes the null in 82 (32.5%)
+AUC: calculation 0.899 (0.847 to 0.946); logistic 0.905; forest 0.907; published method 0.782; closeness 0.726
+difference in AUC: against logistic -0.006 (-0.059 to 0.055); against forest -0.008 (-0.039 to 0.017); against published 0.117 (0.041 to 0.205)
+AUC by direction: gain 0.896 (0.839 to 0.946); lose 0.860 (0.662 to 0.987)
+Brier: calculation 0.0843; logistic 0.0750; forest 0.0837
+decile error: calculation 0.031; logistic 0.031; forest 0.047
+predicted minus observed: gain 0.027 (-0.044 to 0.087) (n 170); lose 0.017 (-0.045 to 0.069) (n 82)
+calibration slope, for completeness (floor 1e-4): gain 0.93; lose 0.90
+predicted minus observed, all cases: 0.024 (-0.025 to 0.065)
+fifths, predicted/observed:  0.00/0.00 0.01/0.02 0.06/0.02 0.21/0.18 0.56/0.49 
+
+===== REML with the HKSJ interval in every analysis; a subset, to rehearse the groups: reviews with an even hash; outcome as published =====
+252 cases, 41 status changes (16.3%); baseline excludes the null in 82 (32.5%)
+AUC: calculation 0.861 (0.796 to 0.913); logistic 0.817; forest 0.849; published method 0.797; closeness 0.599
+difference in AUC: against logistic 0.044 (-0.016 to 0.108); against forest 0.012 (-0.010 to 0.041); against published 0.064 (-0.009 to 0.147)
+AUC by direction: gain 0.830 (0.753 to 0.891); lose 0.965 (0.896 to 1.000)
+Brier: calculation 0.1040; logistic 0.1036; forest 0.1025
+decile error: calculation 0.046; logistic 0.034; forest 0.044
+predicted minus observed: gain -0.015 (-0.106 to 0.060) (n 170); lose 0.042 (-0.005 to 0.085) (n 82)
+calibration slope, for completeness (floor 1e-4): gain 0.49; lose 1.96
+predicted minus observed, all cases: 0.004 (-0.057 to 0.054)
+fifths, predicted/observed:  0.00/0.00 0.01/0.04 0.06/0.02 0.21/0.28 0.56/0.47 
+
+===== DerSimonian-Laird with the HKSJ interval in every analysis; development reviews; outcome as modelled =====
+600 cases, 95 status changes (15.8%); baseline excludes the null in 181 (30.2%)
+AUC: calculation 0.886 (0.849 to 0.918); logistic 0.849; forest 0.866; published method 0.766; closeness 0.673
+difference in AUC: against logistic 0.037 (0.006 to 0.071); against forest 0.019 (0.002 to 0.036); against published 0.119 (0.072 to 0.170)
+AUC by direction: gain 0.897 (0.862 to 0.929); lose 0.812 (0.701 to 0.909)
+Brier: calculation 0.0908; logistic 0.0970; forest 0.0964
+decile error: calculation 0.019; logistic 0.023; forest 0.029
+predicted minus observed: gain 0.001 (-0.036 to 0.036) (n 419); lose 0.008 (-0.038 to 0.049) (n 181)
+calibration slope, for completeness (floor 1e-4): gain 0.90; lose 0.75
+predicted minus observed, all cases: 0.003 (-0.024 to 0.031)
+fifths, predicted/observed:  0.00/0.00 0.01/0.03 0.06/0.06 0.21/0.17 0.53/0.53 
+
+===== DerSimonian-Laird with the HKSJ interval in every analysis; development reviews; outcome as published =====
+600 cases, 104 status changes (17.3%); baseline excludes the null in 181 (30.2%)
+AUC: calculation 0.860 (0.818 to 0.896); logistic 0.816; forest 0.836; published method 0.771; closeness 0.628
+difference in AUC: against logistic 0.044 (0.012 to 0.079); against forest 0.024 (0.008 to 0.040); against published 0.088 (0.044 to 0.136)
+AUC by direction: gain 0.859 (0.817 to 0.896); lose 0.836 (0.726 to 0.927)
+Brier: calculation 0.1027; logistic 0.1105; forest 0.1085
+decile error: calculation 0.022; logistic 0.036; forest 0.033
+predicted minus observed: gain -0.026 (-0.067 to 0.014) (n 419); lose 0.019 (-0.023 to 0.056) (n 181)
+calibration slope, for completeness (floor 1e-4): gain 0.58; lose 0.87
+predicted minus observed, all cases: -0.012 (-0.043 to 0.017)
+fifths, predicted/observed:  0.00/0.02 0.01/0.03 0.06/0.07 0.21/0.23 0.53/0.53 
+
+===== DerSimonian-Laird with the HKSJ interval in every analysis; a subset, to rehearse the groups: reviews with an even hash; outcome as modelled =====
+252 cases, 35 status changes (13.9%); baseline excludes the null in 82 (32.5%)
+AUC: calculation 0.901 (0.848 to 0.948); logistic 0.903; forest 0.908; published method 0.789; closeness 0.717
+difference in AUC: against logistic -0.003 (-0.051 to 0.053); against forest -0.008 (-0.036 to 0.017); against published 0.112 (0.037 to 0.204)
+AUC by direction: gain 0.899 (0.845 to 0.949); lose 0.857 (0.652 to 0.987)
+Brier: calculation 0.0826; logistic 0.0778; forest 0.0826
+decile error: calculation 0.033; logistic 0.021; forest 0.040
+predicted minus observed: gain 0.029 (-0.043 to 0.089) (n 170); lose 0.021 (-0.041 to 0.074) (n 82)
+calibration slope, for completeness (floor 1e-4): gain 0.94; lose 0.94
+predicted minus observed, all cases: 0.027 (-0.022 to 0.069)
+fifths, predicted/observed:  0.00/0.00 0.01/0.02 0.06/0.02 0.21/0.16 0.55/0.49 
+
+===== DerSimonian-Laird with the HKSJ interval in every analysis; a subset, to rehearse the groups: reviews with an even hash; outcome as published =====
+252 cases, 40 status changes (15.9%); baseline excludes the null in 82 (32.5%)
+AUC: calculation 0.854 (0.779 to 0.911); logistic 0.807; forest 0.844; published method 0.803; closeness 0.583
+difference in AUC: against logistic 0.047 (-0.021 to 0.114); against forest 0.010 (-0.013 to 0.038); against published 0.051 (-0.026 to 0.140)
+AUC by direction: gain 0.823 (0.740 to 0.889); lose 0.965 (0.897 to 1.000)
+Brier: calculation 0.1028; logistic 0.1056; forest 0.1033
+decile error: calculation 0.043; logistic 0.047; forest 0.031
+predicted minus observed: gain -0.012 (-0.101 to 0.062) (n 170); lose 0.046 (-0.001 to 0.090) (n 82)
+calibration slope, for completeness (floor 1e-4): gain 0.46; lose 2.06
+predicted minus observed, all cases: 0.007 (-0.056 to 0.057)
+fifths, predicted/observed:  0.00/0.02 0.01/0.02 0.06/0.02 0.21/0.26 0.55/0.47 
+
+agreement of the two outcomes (primary analysis, all cases):
+        published
+modelled   0   1
+       0 498  10
+       1   7  85

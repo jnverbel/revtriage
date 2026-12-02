@@ -1,0 +1,32 @@
+2026-12-01 14:15:28 -05
+Rscript analysis/23-out-of-time-cases.R --open-final
+recipe against the snapshot, DICH: 11471 rows, effect within 1e-6 in 1.0000, standard error in 1.0000
+recipe against the snapshot, CONT: 5772 rows, effect within 1e-6 in 1.0000, standard error in 1.0000
+Aviso:
+In log((a + adj) * (dd + adj)/((bb + adj) * (cc + adj))) :
+  Se han producido NaNs
+baseline meta-analyses: 4490, of which 1244 with 3+ studies and no repeated study
+later analyses: 7654, of which 6221 with no repeated study
+the 343 stored cases are reproduced; columns added: yi_new, sei_new, yi_later, sei_later
+
+excluded baseline meta-analyses, by reason:
+      no_candidate      low_retention                tie      scale_changed 
+                19                459                224                  1 
+      no_new_study new_study_unusable   later_used_twice 
+               179                  1                 18 
+
+cases: 343 from 90 reviews (development 0, validation 0)
+by data type: 
+CONT DICH   IV 
+  84  257    2 
+matched with the same comparison and outcome numbers: 0.501
+baseline studies retained: all in 0.799 of cases; mean 0.974
+cases with at least one retained study whose effect was edited: 0.242
+new studies per case:   0%  25%  50%  75%  90% 100% 
+   1    1    2    5   13  101 
+existing studies per case:   0%  25%  50%  75%  90% 100% 
+   3    4    6    8   14   39 
+cases per review:   0%  25%  50%  75%  90% 100% 
+ 1.0  1.0  2.0  4.0  8.1 30.0 
+exit 0
+2026-12-01 14:15:38 -05

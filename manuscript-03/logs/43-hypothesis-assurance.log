@@ -1,0 +1,31 @@
+development: 8251 cases from 1525 reviews, 1177 status changes; pseudo-final sets of 941 reviews
+AUC on development: calculation 0.893; logistic (cross-validated) 0.853; forest (cross-validated) 0.869; published 0.768
+decile error 0.014; predicted minus observed: gain +0.016, lose -0.004
+
+===== plain: 1000 pseudo-final sets, 1000 resamples each =====
+  cases per set: median 5082 (4412 to 5778); status changes: median 725 (610 to 868)
+  share of sets in which each holds: H1 1.000; H2 0.997 (decile error 1.000, gain 0.998, lose 0.999); H3 1.000; H4 1.000
+  H1, H2 and H3 together: 0.997; with H4 as well: 0.997
+  with "gain" moved by +0.007, as between development and final set in protocol 02: H2 0.923; H1, H2 and H3 together 0.923
+                 2.5%    50% 97.5%
+diff_logistic   0.031  0.039 0.049
+diff_published  0.108  0.125 0.140
+diff_forest     0.016  0.023 0.031
+decile_error    0.009  0.016 0.023
+citl_gain       0.006  0.016 0.025
+citl_lose      -0.021 -0.004 0.013
+
+===== predictive: 1000 pseudo-final sets, 1000 resamples each =====
+  cases per set: median 5076 (4312 to 5938); status changes: median 724 (603 to 883)
+  share of sets in which each holds: H1 1.000; H2 0.967 (decile error 0.998, gain 0.981, lose 0.987); H3 1.000; H4 1.000
+  H1, H2 and H3 together: 0.967; with H4 as well: 0.967
+  with "gain" moved by +0.007, as between development and final set in protocol 02: H2 0.858; H1, H2 and H3 together 0.858
+                 2.5%    50% 97.5%
+diff_logistic   0.027  0.040 0.052
+diff_published  0.104  0.125 0.147
+diff_forest     0.014  0.023 0.033
+decile_error    0.010  0.017 0.026
+citl_gain       0.003  0.016 0.029
+citl_lose      -0.025 -0.004 0.018
+
+15.2 min

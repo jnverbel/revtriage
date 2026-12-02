@@ -1,0 +1,28 @@
+data packages: 147; recording the method of each analysis: 78; with REML or HKSJ in some analysis: 7
+analyses recomputed: 98, from 6 reviews
+
+DL + HKSJ: 62 analyses, median 8 studies
+  pooled estimate within 1% of the interval half-width: 62; between-study variance within 0.0001: 62
+  interval half-width within 1%: Wald-type 0, HKSJ 62, HKSJ truncated at one 47
+  analyses with a variance factor below one, where truncation would widen the interval: 20; agree untruncated 20, truncated 5
+  HKSJ used where the decision tree recommends the Wald-type interval: zero variance 0, two studies 0
+  prediction intervals (3+ studies): 4; within 1%: normal multiplier with Wald-type error 0, t(k-1) with HKSJ error 4, t(k-2) with Wald-type error 1
+
+REML + HKSJ: 1 analyses, median 2 studies
+  pooled estimate within 1% of the interval half-width: 1; between-study variance within 0.0001: 1
+  interval half-width within 1%: Wald-type 0, HKSJ 1, HKSJ truncated at one 0
+  analyses with a variance factor below one, where truncation would widen the interval: 1; agree untruncated 1, truncated 0
+  HKSJ used where the decision tree recommends the Wald-type interval: zero variance 1, two studies 1
+
+REML + Wald: 35 analyses, median 2 studies
+  pooled estimate within 1% of the interval half-width: 35; between-study variance within 0.0001: 35
+  interval half-width within 1%: Wald-type 35, HKSJ 0, HKSJ truncated at one 0
+
+what was read, by set of the review:
+                                               development validation final
+data packages                                          101         46     0
+recording the method                                    53         25     0
+with REML or HKSJ in some analysis                       7          0     0
+analyses recomputed                                     98          0     0
+HKSJ analyses                                           63          0     0
+HKSJ analyses with a variance factor below one          21          0     0

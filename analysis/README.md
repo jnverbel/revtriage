@@ -20,6 +20,7 @@ committed (`analysis/data/` is git-ignored).
 | `18-conclusion-change-check.R` | Exploratory check against recorded conclusion changes (Bashir et al. 2021) |
 | `20-material-change.R` | Development: `p_update_changes()` for changes other than significance (effect size, sign, original interval) against a model fitted to each |
 | `21-update-policy.R` | Development: an update policy built on the shelf life against a fixed rule and simple rankings |
+| `lib-out-of-time.R` | Pieces shared by the out-of-time designs: the readers of Cochrane's data files, the recipe for the effects, the matching rules, which downloaded file is which version, and the cases from a pair of versions |
 | `22-read-cochrane-files.R` | Reads the data files of later review versions, downloaded by hand from the Cochrane Library (not redistributed) |
 | `23-out-of-time-cases.R` | Out-of-time check: matches the 2019 meta-analyses to the later version and builds the cases |
 | `24-out-of-time-score.R` | Out-of-time check: scores the cases once. Scripts 22 to 24 take `--open-final` for the final-set reviews (protocol, section 8d): once, after registration |
@@ -30,6 +31,25 @@ committed (`analysis/data/` is git-ignored).
 | `28-manuscript-figures.R` | Figures and descriptive table of the manuscript, from saved results |
 | `29-post-hoc-final.R` | Post hoc analyses of the saved final-set scores (review-level aggregation; where the Hartung-Knapp outcome departs from the Wald outcome). Not in the protocol |
 | `out-of-time-sample.csv` | Ordered sample of reviews with a version after the 2019 cut, for an out-of-time check |
+| `30-conclusion-feasibility.R` | Development, third paper: does the probability anticipate recorded changes of conclusions (Cochrane's controlled vocabulary)? It does not; kept as the record of that check |
+| `lib-analysis-rule.R` | Third paper: the study-level calculation under REML, the Hartung-Knapp-Sidik-Jonkman interval and Cochrane's decision tree, and the prediction interval. Uses the REML solver of the package |
+| `31-analysis-rule-feasibility.R` | Development: status changes under each analysis, the calculation against a cross-validated logistic model |
+| `32-analysis-rule-simulation.R` | Development: the calculation against exact simulation of its own model |
+| `33-post-2019-pairs.R` | Pairs of consecutive versions both published after the 2019 cut, and the list of data files still to download by hand. It first checks the rule that tells the version of a downloaded file against the files whose version is known, and stops if one comes out wrong |
+| `post-2019-pairs.csv` | Those pairs, in a fixed pseudo-random order |
+| `post-2019-versions.csv` | Every published version of the reviews of those pairs, with its date: a downloaded file is recognised by the dates stamped in it |
+| `34-machine-learning-comparator.R` | Development: a random forest fitted to each outcome, cross-validated by review (needs `ranger`) |
+| `35-rule-simulation-study.R` | Simulation study of the calculation under REML and the three interval rules (same mechanisms as `17`) |
+| `36-revman-reproduction.R` | Recomputes the analyses that used REML or HKSJ in the downloaded data packages and compares them with RevMan's own figures |
+| `37-rule-effect-on-published.R` | What Cochrane's decision tree does to the significance of the meta-analyses as they stood in 2019. Validation and final reviews only with `--open-sealed`, after protocol 03 is registered |
+| `lib-rule-evaluation.R` | Third paper: pieces shared by the two evaluations below (outcomes under each analysis, frozen comparators, measures) |
+| `38-rule-evaluation.R` | Evaluation under REML and Cochrane's decision tree on one set, comparators frozen on development (protocol 03). Rehearsed on development; the sealed sets need `--open-sealed`. With `development --freeze` it records the checksums of the comparators in `frozen-comparators.csv`, which every later run of `38` and `39` must reproduce |
+| `39-rule-out-of-time.R` | The same on the out-of-time cases of `23`: the 2019 analysis against the later published version (protocol 03, section 8b). `development` is the rehearsal; `sealed --open-sealed` evaluates validation and final-set reviews together and each apart |
+| `40-version-pair-cases.R` | Cases from pairs of consecutive versions, the earlier one as the baseline: the pairs after 2019 (protocol 03, section 8c; development reviews as the rehearsal, the others with `--open-sealed`) and the prospective follow-up (`--follow-up`, section 8e) |
+| `41-rule-version-pairs.R` | Evaluation on those cases, with the frozen comparators and no criterion attached; with fewer than 20 status changes only counts and mean predicted against observed |
+| `42-prospective-versions.R` | Prospective follow-up: draws the list of versions published in a window after the registration, each with the version before it, and the data files still to download by hand. `--rehearsal` uses development reviews and the years already past |
+| `43-hypothesis-assurance.R` | Development only: how often the hypotheses of protocol 03 would hold on sets of the size of the final set drawn from the development reviews, with the comparators cross-validated by review |
+| `44-manuscript-figures-rule.R` | Third paper: figures and tables of `manuscript-03/`, from the saved results of `35`, `37`, `38`, `39` and `41`. Nothing is scored and no sealed set is opened |
 
 The reasoning behind each round is in the author's development notes (in
 Spanish, not part of the public repository). The protocol for

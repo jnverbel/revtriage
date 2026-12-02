@@ -15,67 +15,7 @@ cli <- commandArgs(trailingOnly = TRUE)
 if (!length(cli) || !dir.exists(cli[1])) stop("Give the folder with the downloaded files.", call. = FALSE)
 DIR <- cli[1]
 FINAL <- if ("--open-final" %in% cli) "-final" else ""
-num <- function(x) suppressWarnings(as.numeric(x))
-COLS <- c("review_id", "format", "comparison", "outcome", "type", "subgroup", "study", "year",
-          "e1", "n1", "e2", "n2", "m1", "sd1", "m2", "sd2", "est", "se")
-
-read_rm5 <- function(path) {
-  doc <- xml2::read_xml(path)
-  st <- xml2::xml_find_all(doc, "//STUDY")
-  study <- stats::setNames(xml2::xml_attr(st, "NAME"), xml2::xml_attr(st, "ID"))
-  year <- stats::setNames(num(xml2::xml_attr(st, "YEAR")), xml2::xml_attr(st, "ID"))
-  out <- list()
-  for (type in c("DICH", "CONT", "IV", "IPD")) {
-    rows <- xml2::xml_find_all(doc, sprintf("//%s_DATA", type))
-    if (!length(rows)) next
-    a <- function(name) xml2::xml_attr(rows, name)
-    up <- function(axis, attr) num(xml2::xml_attr(xml2::xml_find_first(rows, axis), attr))
-    sub <- up(sprintf("parent::%s_SUBGROUP", type), "NO")
-    id <- a("STUDY_ID")
-    est <- se <- rep(NA_real_, length(rows))
-    if (type == "IV") { est <- num(a("ESTIMATE")); se <- num(a("SE")) }
-    if (type == "IPD") { v <- num(a("VAR")); est <- num(a("O_E")) / v; se <- 1 / sqrt(v) }
-    out[[type]] <- data.frame(
-      comparison = up("ancestor::COMPARISON", "NO"),
-      outcome = up(sprintf("ancestor::%s_OUTCOME", type), "NO"), type = type,
-      subgroup = ifelse(is.na(sub), 0, sub),
-      study = unname(study[id]), year = unname(year[id]),
-      e1 = num(a("EVENTS_1")), n1 = num(a("TOTAL_1")), e2 = num(a("EVENTS_2")), n2 = num(a("TOTAL_2")),
-      m1 = num(a("MEAN_1")), sd1 = num(a("SD_1")), m2 = num(a("MEAN_2")), sd2 = num(a("SD_2")),
-      est = est, se = se, stringsAsFactors = FALSE)
-  }
-  x <- do.call(rbind, out)
-  if (is.null(x)) return(NULL)
-  x
-}
-
-read_zip <- function(path) {
-  files <- utils::unzip(path, list = TRUE)$Name
-  get <- function(suffix) {
-    f <- grep(paste0(suffix, "$"), files, value = TRUE)
-    if (length(f) != 1L) return(NULL)
-    utils::read.csv(unz(path, f), check.names = FALSE, stringsAsFactors = FALSE, fileEncoding = "UTF-8-BOM",
-                    colClasses = "character")
-  }
-  rows <- get("-data-rows\\.csv"); set <- get("-overall-estimates-and-settings\\.csv")
-  if (is.null(rows) || is.null(set) || !nrow(rows)) return(NULL)
-  key <- function(d) paste(d[["Analysis group"]], d[["Analysis number"]])
-  type <- c(Dichotomous = "DICH", Continuous = "CONT", `Contrast level` = "IV",
-            `O-E and Variance` = "IPD")[set[["Data type"]][match(key(rows), key(set))]]
-  v <- num(rows[["Variance"]])
-  ipd <- !is.na(type) & type == "IPD"
-  sub <- rows[["Subgroup"]]
-  data.frame(
-    comparison = num(rows[["Analysis group"]]), outcome = num(rows[["Analysis number"]]),
-    type = unname(type), subgroup = ifelse(is.na(sub) | sub == "", 0, as.integer(factor(sub))),
-    study = rows[["Study"]], year = num(rows[["Study year"]]),
-    e1 = num(rows[["Experimental cases"]]), n1 = num(rows[["Experimental N"]]),
-    e2 = num(rows[["Control cases"]]), n2 = num(rows[["Control N"]]),
-    m1 = num(rows[["Experimental mean"]]), sd1 = num(rows[["Experimental SD"]]),
-    m2 = num(rows[["Control mean"]]), sd2 = num(rows[["Control SD"]]),
-    est = ifelse(ipd, num(rows[["O-E"]]) / v, num(rows[["GIV Mean"]])),
-    se = ifelse(ipd, 1 / sqrt(v), num(rows[["GIV SE"]])), stringsAsFactors = FALSE)
-}
+source(file.path("analysis", "lib-out-of-time.R"))
 
 files <- list.files(DIR, pattern = "\\.(rm5|zip)$", full.names = TRUE)
 files <- files[!grepl(" \\(\\d+\\)\\.", files)]          # browser duplicates

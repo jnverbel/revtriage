@@ -1,0 +1,26 @@
+
+DL + Wald (published method): 1074 changes in 8251 cases
+  calculation: AUC 0.880, Brier 0.0825, decile error 0.014
+  random forest (cross-validated by review): AUC 0.859, Brier 0.0865, decile error 0.013
+  difference in AUC 0.022 (0.015 to 0.029); gain 0.895 against 0.877; lose 0.833 against 0.798
+
+DL + HKSJ always: 1267 changes in 8251 cases
+  calculation: AUC 0.903, Brier 0.0855, decile error 0.015
+  random forest (cross-validated by review): AUC 0.885, Brier 0.0908, decile error 0.019
+  difference in AUC 0.018 (0.014 to 0.024); gain 0.919 against 0.905; lose 0.823 against 0.782
+
+REML + Wald: 1066 changes in 8251 cases
+  calculation: AUC 0.879, Brier 0.0836, decile error 0.016
+  random forest (cross-validated by review): AUC 0.858, Brier 0.0874, decile error 0.013
+  difference in AUC 0.022 (0.015 to 0.028); gain 0.896 against 0.878; lose 0.827 against 0.796
+
+REML + HKSJ always: 1272 changes in 8251 cases
+  calculation: AUC 0.903, Brier 0.0856, decile error 0.015
+  random forest (cross-validated by review): AUC 0.888, Brier 0.0901, decile error 0.021
+  difference in AUC 0.015 (0.010 to 0.021); gain 0.918 against 0.906; lose 0.824 against 0.794
+
+REML + Cochrane rule: 1177 changes in 8251 cases
+  calculation: AUC 0.893, Brier 0.0847, decile error 0.014
+  random forest (cross-validated by review): AUC 0.869, Brier 0.0900, decile error 0.017
+  difference in AUC 0.023 (0.017 to 0.029); gain 0.914 against 0.894; lose 0.809 against 0.770
+exit 0

@@ -58,8 +58,7 @@ status_change_priors <- function(outcome = c("binary", "other")) {
 #' published forest plot); the new studies enter by sample size only.
 #'
 #' The calculation follows every step of the updated analysis, including the
-#' re-estimation of the between-study variance by the DerSimonian-Laird
-#' method, without simulation:
+#' re-estimation of the between-study variance, without simulation:
 #'
 #' 1. The true between-study variance is uncertain. Its posterior combines a
 #'    Beta prior on the true I-squared with the likelihood of Cochran's Q,
@@ -93,14 +92,41 @@ status_change_priors <- function(outcome = c("binary", "other")) {
 #'   to `0`, the null value.
 #' @param alpha Two-sided significance level in `(0, 1)`. Defaults to `0.05`.
 #' @param priors Hyperparameters as returned by [status_change_priors()].
+#' @param estimator Estimator of the between-study variance used by the
+#'   existing and the updated analysis: `"DL"` (DerSimonian-Laird, the
+#'   default) or `"REML"` (restricted maximum likelihood, the current default
+#'   of RevMan).
+#' @param interval Confidence interval of the pooled estimate: `"wald"` (the
+#'   default), `"hksj"` (Hartung-Knapp-Sidik-Jonkman, untruncated, as RevMan
+#'   computes it) or `"cochrane"`, the decision tree of the Cochrane Handbook
+#'   (section 10.10.4.4): Hartung-Knapp-Sidik-Jonkman when the estimated
+#'   between-study variance is above zero and there are more than two studies,
+#'   Wald-type otherwise. The rule is applied to the existing analysis and,
+#'   again, to the updated one.
+#'
+#' @section Other analyses than DerSimonian-Laird with a Wald-type interval:
+#' The model of the future studies does not depend on how the meta-analysis
+#' is analysed; only the last step does. Restricted maximum likelihood has no
+#' explicit form: the estimate is the global maximiser of the restricted
+#' likelihood, found numerically at every point of the grid (the likelihood
+#' can have two local maxima when one study is far from the rest). It and
+#' the Hartung-Knapp-Sidik-Jonkman interval need sums over the
+#' new studies with random-effects weights, which their pooled estimate and
+#' internal Q do not determine; each is replaced by Q times the ratio of its
+#' expectation to that of Q. This is exact for one new study and for new
+#' studies of equal size. The priors were estimated once and are the same for
+#' every analysis.
 #'
 #' @return A list with components:
 #'   * `p_change`: probability in `[0, 1]` that the updated interval changes
 #'     threshold-exclusion status.
 #'   * `direction`: `"lose_exclusion"` when the existing interval excludes the
 #'     threshold, `"gain_exclusion"` otherwise.
-#'   * `baseline`: the existing DerSimonian-Laird analysis (`estimate`, `se`,
-#'     `tau2`, `q`, `i2`, `excludes_threshold`).
+#'   * `baseline`: the existing analysis (`estimate`, `se`, `tau2`, `q`, `i2`,
+#'     `excludes_threshold`, and the `interval` it used, `"wald"` or
+#'     `"hksj"`). With the Hartung-Knapp-Sidik-Jonkman interval `se` is its
+#'     standard error, to be used with a t quantile on `k - 1` degrees of
+#'     freedom.
 #'   * `k_growth`, `n_growth`: relative increase in studies and participants.
 #' @export
 #'
@@ -113,13 +139,29 @@ status_change_priors <- function(outcome = c("binary", "other")) {
 #'   n_new = c(400, 150),
 #'   outcome = "binary"
 #' )
+#'
+#' # The same update analysed as the Cochrane Handbook now recommends:
+#' p_status_change(
+#'   yi = c(-0.42, -0.10, -0.35, 0.05, -0.28),
+#'   sei = c(0.21, 0.18, 0.30, 0.25, 0.16),
+#'   ni = c(180, 240, 90, 130, 310),
+#'   n_new = c(400, 150),
+#'   outcome = "binary",
+#'   estimator = "REML",
+#'   interval = "cochrane"
+#' )$p_change
 p_status_change <- function(yi, sei, ni, n_new,
                             outcome = c("binary", "other"),
                             decision_threshold = 0,
                             alpha = 0.05,
-                            priors = status_change_priors(outcome)) {
+                            priors = status_change_priors(outcome),
+                            estimator = c("DL", "REML"),
+                            interval = c("wald", "hksj", "cochrane")) {
   outcome <- match.arg(outcome)
-  s <- status_change_setup(yi, sei, ni, n_new, decision_threshold, alpha, priors)
+  estimator <- match.arg(estimator)
+  interval <- match.arg(interval)
+  s <- status_change_setup(yi, sei, ni, n_new, decision_threshold, alpha, priors,
+                           estimator, interval)
   m <- length(s$n_new)
   if (m == 0L) {
     return(list(p_change = 0, direction = s$direction, baseline = s$baseline,
@@ -129,7 +171,8 @@ p_status_change <- function(yi, sei, ni, n_new,
     yi = s$yi, vi = s$vi, ni = s$ni, n_new = s$n_new, q = s$q, c0 = s$c0,
     w = s$w, w_sum = s$w_sum, y_fixed = s$y_fixed,
     excludes = s$baseline$excludes_threshold, threshold = s$threshold,
-    z_crit = s$z_crit, priors = s$priors
+    z_crit = s$z_crit, priors = s$priors, estimator = estimator,
+    interval = interval, alpha = s$alpha
   )
   list(
     p_change = min(1, max(0, p)),
@@ -214,9 +257,10 @@ p_update_changes <- function(yi, sei, ni, n_new,
   )
 }
 
-# Input checks and the existing DerSimonian-Laird analysis, shared by
-# p_status_change() and p_update_changes().
-status_change_setup <- function(yi, sei, ni, n_new, decision_threshold, alpha, priors) {
+# Input checks and the existing analysis, shared by p_status_change() and
+# p_update_changes().
+status_change_setup <- function(yi, sei, ni, n_new, decision_threshold, alpha, priors,
+                                estimator = "DL", interval = "wald") {
   check_study_vector(yi, "yi")
   check_study_vector(sei, "sei", lower = 0, strict_lower = TRUE)
   check_study_vector(ni, "ni", lower = 2)
@@ -241,21 +285,125 @@ status_change_setup <- function(yi, sei, ni, n_new, decision_threshold, alpha, p
   q <- sum(w * (yi - y_fixed)^2)
   c0 <- w_sum - sum(w^2) / w_sum
   tau2_dl <- max(0, (q - (k - 1)) / c0)
-  w_re <- 1 / (vi + tau2_dl)
+  tau2 <- if (estimator == "REML") reml_tau2(yi, vi) else tau2_dl
+  w_re <- 1 / (vi + tau2)
   estimate <- sum(w_re * yi) / sum(w_re)
   se <- sqrt(1 / sum(w_re))
-  excludes <- abs(estimate - decision_threshold) > z_crit * se
+  hksj <- interval == "hksj" ||
+    (interval == "cochrane" && k > 2L && tau2 > 0)
+  if (hksj) {
+    se <- sqrt(sum(w_re * (yi - estimate)^2) / ((k - 1) * sum(w_re)))
+    crit <- stats::qt(1 - alpha / 2, k - 1L)
+  } else {
+    crit <- z_crit
+  }
+  excludes <- abs(estimate - decision_threshold) > crit * se
   list(
     yi = yi, vi = vi, ni = ni, n_new = as.double(n_new), w = w, w_sum = w_sum,
-    y_fixed = y_fixed, q = q, c0 = c0, z_crit = z_crit,
+    y_fixed = y_fixed, q = q, c0 = c0, z_crit = z_crit, alpha = alpha,
     threshold = decision_threshold, priors = priors,
     baseline = list(
-      estimate = estimate, se = se, tau2 = tau2_dl, q = q,
+      estimate = estimate, se = se, tau2 = tau2, q = q,
       i2 = if (q > 0) max(0, (q - (k - 1)) / q) else 0,
-      excludes_threshold = excludes
+      excludes_threshold = excludes,
+      interval = if (hksj) "hksj" else "wald"
     ),
     direction = if (excludes) "lose_exclusion" else "gain_exclusion"
   )
+}
+
+REML_MAX_ITER <- 100L
+# Between-study variances scanned for stationary points, as multiples of the
+# typical within-study variance: zero and four points per decade over eight
+# decades.
+REML_SCAN <- c(0, 10^seq(-4, 4, by = 0.25))
+
+# Restricted maximum likelihood estimate of the between-study variance, for
+# one or several meta-analyses at once: the global maximiser of the
+# restricted likelihood over non-negative values.
+#
+# `parts(tau2, loglik)` returns, at a vector of between-study variances, the
+# restricted score and, when `loglik` is `TRUE`, the restricted
+# log-likelihood. `scale` is the typical within-study variance.
+#
+# The restricted likelihood can have two local maxima (typically zero and a
+# large value, when one study is far from the rest), and Fisher scoring
+# truncated at zero can oscillate without settling or converge very slowly.
+# The estimate is therefore defined without reference to an iteration: the
+# score is scanned, each change of sign from positive to negative brackets a
+# local maximum, each is located inside its bracket by the Illinois variant
+# of the method of false position, and the one with the highest likelihood
+# is returned; zero is a candidate when the score at zero is not positive.
+reml_solve <- function(parts, scale) {
+  n <- length(scale)
+  scan <- outer(scale, REML_SCAN)
+  score <- vapply(seq_along(REML_SCAN), function(j) parts(scan[, j], FALSE)$score, numeric(n))
+  if (n == 1L) score <- matrix(score, nrow = 1L)
+  # Beyond the scan the score is negative unless the data are extreme.
+  last <- ncol(scan)
+  for (it in seq_len(60L)) {
+    up <- score[, last] > 0
+    if (!any(up)) break
+    scan <- cbind(scan, ifelse(up, 2 * scan[, last], scan[, last])); last <- last + 1L
+    score <- cbind(score, parts(scan[, last], FALSE)$score)
+  }
+  peak <- score[, -last, drop = FALSE] > 0 & score[, -1L, drop = FALSE] <= 0
+  # Root of the score between `a` (score `fa` > 0) and `b` (score `fb` <= 0).
+  refine <- function(rows, a, b, fa, fb) {
+    root <- b
+    open <- fb < 0
+    for (it in seq_len(REML_MAX_ITER)) {
+      if (!any(open)) break
+      x <- ifelse(open, (a * fb - b * fa) / (fb - fa), root)
+      at <- rep(0, n); at[rows] <- x
+      fx <- parts(at, FALSE)$score[rows]
+      same <- fx * fb > 0                    # the root is still between a and x
+      a <- ifelse(open & !same, b, a); fa <- ifelse(open & !same, fb, ifelse(open, fa / 2, fa))
+      b <- ifelse(open, x, b); fb <- ifelse(open, fx, fb)
+      root <- ifelse(open, x, root)
+      open <- open & fx != 0 & abs(b - a) > 1e-13 * pmax(abs(b), scale[rows])
+    }
+    root
+  }
+  n_peak <- rowSums(peak)
+  zero <- score[, 1L] <= 0
+  best <- rep(0, n); best_ll <- rep(-Inf, n)
+  several <- any(n_peak + zero > 1L)
+  if (several) best_ll[zero] <- parts(rep(0, n), TRUE)$loglik[zero]
+  for (slot in seq_len(max(n_peak))) {
+    rows <- which(n_peak >= slot)
+    at <- vapply(rows, function(i) which(peak[i, ])[slot], 1L)
+    found <- refine(rows, scan[cbind(rows, at)], scan[cbind(rows, at + 1L)],
+                    score[cbind(rows, at)], score[cbind(rows, at + 1L)])
+    if (!several) { best[rows] <- found; next }
+    cand <- rep(0, n); cand[rows] <- found
+    ll <- parts(cand, TRUE)$loglik[rows]
+    better <- ll > best_ll[rows]
+    best[rows[better]] <- found[better]; best_ll[rows[better]] <- ll[better]
+  }
+  best
+}
+
+# Expected squared deviation of each new study from the fixed-effect pooled
+# estimate of the new studies, given their variances and the true
+# between-study variance. Weighted by the fixed-effect weights these add up
+# to the expectation of their internal Q.
+expected_new_deviation <- function(v_new, tau2) {
+  wf <- 1 / v_new; wf_sum <- sum(wf)
+  s_new <- v_new + tau2
+  s_new * (1 - 2 * wf / wf_sum) + sum(wf^2 * s_new) / wf_sum^2
+}
+
+# Restricted maximum likelihood estimate of the between-study variance of one
+# meta-analysis.
+reml_tau2 <- function(yi, vi) {
+  parts <- function(tau2, loglik) {
+    w <- 1 / (vi + tau2); sw <- sum(w); mu <- sum(w * yi) / sw
+    list(score = sum(w^2 * (yi - mu)^2) - (sw - sum(w^2) / sw),
+         loglik = if (loglik) -(sum(log(vi + tau2)) + log(sw) + sum(w * (yi - mu)^2)) / 2)
+  }
+  k <- length(yi); w <- 1 / vi
+  reml_solve(parts, (k - 1) / (sum(w) - sum(w^2) / sum(w)))
 }
 
 # Grid sizes of the numerical integral. Changing them changes results in the
@@ -269,9 +417,16 @@ STATUS_GRID <- list(
 
 status_change_integral <- function(yi, vi, ni, n_new, q, c0, w, w_sum, y_fixed,
                                    excludes, threshold, z_crit, priors,
-                                   event = NULL) {
+                                   event = NULL, estimator = "DL",
+                                   interval = "wald", alpha = 0.05) {
   # `event(estimate, se)` returns a logical matrix with one column per event
-  # of the updated analysis; by default, the change of status.
+  # of the updated analysis; by default, the change of status. It is only
+  # defined for the DerSimonian-Laird analysis with a Wald-type interval.
+  classic <- estimator == "DL" && interval == "wald"
+  if (!is.null(event) && !classic) {
+    stop("`event` needs the DerSimonian-Laird analysis with a Wald-type interval.",
+         call. = FALSE)
+  }
   g <- STATUS_GRID
   k <- length(yi); m <- length(n_new)
   rho <- (seq_len(g$n_rho) - 0.5) / g$n_rho * 0.999
@@ -296,6 +451,7 @@ status_change_integral <- function(yi, vi, ni, n_new, q, c0, w, w_sum, y_fixed,
   if (!is.finite(unit_sd)) unit_sd <- 0
   centre_nodes <- stats::qnorm((seq_len(g$n_centre) - 0.5) / g$n_centre)
   tail_nodes <- (seq_len(g$n_tail) - 0.5) / g$n_tail
+  t_crit <- stats::qt(1 - alpha / 2, k + m - 1L)
 
   total <- 0
   for (a in seq_along(g$u_node)) {
@@ -343,18 +499,70 @@ status_change_integral <- function(yi, vi, ni, n_new, q, c0, w, w_sum, y_fixed,
       # The update, deterministic given (yb, q_new).
       q_upd <- as.vector(outer(q + between * (yb - y_fixed)^2, q_new, "+"))
       tau2_upd <- pmax(0, (q_upd - (k + m - 1L)) / c_all)
-      base_w <- 1 / outer(tau2_upd, vi, "+")
-      new_w <- rowSums(1 / outer(tau2_upd, v_new, "+"))
-      w_tot <- rowSums(base_w) + new_w
-      est_upd <- (as.vector(base_w %*% yi) + new_w * rep(yb, length(q_new))) / w_tot
       weight <- if (unit_sd == 0) 1 else g$u_weight[a]
-      if (is.null(event)) {
-        changed <- (abs(est_upd - threshold) > z_crit / sqrt(w_tot)) != excludes
-        total <- total + weight * w_rho[r] * sum(as.vector(wy %o% wq) * changed)
-      } else {
-        changed <- event(est_upd, 1 / sqrt(w_tot))
-        total <- total + weight * w_rho[r] * colSums(as.vector(wy %o% wq) * changed)
+      if (classic) {
+        base_w <- 1 / outer(tau2_upd, vi, "+")
+        new_w <- rowSums(1 / outer(tau2_upd, v_new, "+"))
+        w_tot <- rowSums(base_w) + new_w
+        est_upd <- (as.vector(base_w %*% yi) + new_w * rep(yb, length(q_new))) / w_tot
+        if (is.null(event)) {
+          changed <- (abs(est_upd - threshold) > z_crit / sqrt(w_tot)) != excludes
+          total <- total + weight * w_rho[r] * sum(as.vector(wy %o% wq) * changed)
+        } else {
+          changed <- event(est_upd, 1 / sqrt(w_tot))
+          total <- total + weight * w_rho[r] * colSums(as.vector(wy %o% wq) * changed)
+        }
+        next
       }
+      # Other analyses. Sums over the new studies with random-effects weights
+      # are not determined by (yb, q_new): each is q_new times the ratio of
+      # its expectation to that of q_new, given the true heterogeneity.
+      yb_all <- rep(yb, length(q_new)); q_all <- rep(q_new, each = n_yb)
+      if (m == 1L) {
+        dev <- 0; dev_sum <- 1
+      } else {
+        dev <- expected_new_deviation(v_new, tau2)
+        dev_sum <- sum(wf * dev)
+      }
+      yi_all <- matrix(yi, length(yb_all), k, byrow = TRUE)
+      if (estimator == "REML") {
+        parts <- function(t2, loglik) {
+          base_w <- 1 / outer(t2, vi, "+")
+          new_each <- 1 / outer(t2, v_new, "+")
+          new_w <- rowSums(new_each); new_w2 <- rowSums(new_each^2)
+          w_tot <- rowSums(base_w) + new_w
+          est <- (as.vector(base_w %*% yi) + new_w * yb_all) / w_tot
+          w2 <- rowSums(base_w^2) + new_w2
+          dev_base <- (yi_all - est)^2
+          list(score = rowSums(base_w^2 * dev_base) +
+                 q_all * as.vector(new_each^2 %*% dev) / dev_sum +
+                 new_w2 * (yb_all - est)^2 - (w_tot - w2 / w_tot),
+               loglik = if (loglik) {
+                 (rowSums(log(base_w)) + rowSums(log(new_each)) - log(w_tot) -
+                    rowSums(base_w * dev_base) -
+                    q_all * as.vector(new_each %*% dev) / dev_sum -
+                    new_w * (yb_all - est)^2) / 2
+               })
+        }
+        tau2_upd <- reml_solve(parts, rep((k + m - 1L) / c_all, length(yb_all)))
+      }
+      base_w <- 1 / outer(tau2_upd, vi, "+")
+      new_each <- 1 / outer(tau2_upd, v_new, "+")
+      new_w <- rowSums(new_each)
+      w_tot <- rowSums(base_w) + new_w
+      est_upd <- (as.vector(base_w %*% yi) + new_w * yb_all) / w_tot
+      half <- z_crit / sqrt(w_tot)
+      if (interval != "wald") {
+        ss <- rowSums(base_w * (yi_all - est_upd)^2) +
+          q_all * as.vector(new_each %*% dev) / dev_sum +
+          new_w * (yb_all - est_upd)^2
+        half_hksj <- t_crit * sqrt(ss / ((k + m - 1L) * w_tot))
+        half <- if (interval == "hksj") half_hksj else {
+          ifelse(tau2_upd > 0, half_hksj, half)
+        }
+      }
+      changed <- (abs(est_upd - threshold) > half) != excludes
+      total <- total + weight * w_rho[r] * sum(as.vector(wy %o% wq) * changed)
     }
   }
   total

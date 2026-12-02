@@ -1,0 +1,45 @@
+2026-12-01 14:17:44 -05
+Rscript analysis/40-version-pair-cases.R --open-sealed
+commit b6dd6506ef1c88e48a3fe35e57fbc193789d0c44
+pairs of versions after 2019, validation and final-set reviews: 91 pairs from 77 reviews
+files of these reviews: 30 downloaded for protocol 02, 129 others (3 exact copies left out)
+of the others: version recognised in 117, undetermined in 4, two files for one version in 8
+meta-analyses of the earlier versions: 1939, of which 606 with 3+ studies and no repeated study
+analyses of the later versions: 2338, of which 1748 with no repeated study
+
+pairs, by what became of them:
+                                                  
+                                                   file
+  a version without meta-analyses of interventions    5
+  analyses matched, none with a usable new study     19
+  cases                                              29
+  file not obtained or not recognised                19
+  no analysis matched                                19
+
+excluded meta-analyses of the earlier version, by reason:
+      no_candidate      low_retention                tie      scale_changed 
+                 5                 73                 85                  3 
+      no_new_study new_study_unusable   later_used_twice 
+               284                  0                 11 
+
+cases: 145 from 29 pairs of 26 reviews
+by set: 
+     final validation 
+        82         63 
+by baseline: 
+file 
+ 145 
+by data type: 
+CONT DICH   IV 
+  19  118    8 
+matched with the same comparison and outcome numbers: 0.793
+studies of the earlier version retained: all in 0.897 of cases; mean 0.990
+cases with at least one retained study whose effect was edited: 0.172
+new studies per case:   0%  25%  50%  75%  90% 100% 
+   1    1    2    8   14   33 
+existing studies per case:   0%  25%  50%  75%  90% 100% 
+ 3.0  5.0  7.0 16.0 32.6 49.0 
+cases per review:   0%  25%  50%  75%  90% 100% 
+ 1.0  2.0  4.0  9.0 11.5 24.0 
+exit 0
+2026-12-01 14:17:49 -05

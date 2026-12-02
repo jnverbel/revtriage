@@ -1,0 +1,138 @@
+2026-12-01 13:48:19 -05
+Rscript analysis/38-rule-evaluation.R validation 8 --open-sealed
+commit b6dd6506ef1c88e48a3fe35e57fbc193789d0c44
+validation set scored in 10.4 min
+validation set: 3166 cases from 648 reviews
+
+===== REML with Cochrane's decision tree (PRIMARY) =====
+3166 cases, 426 status changes (13.5%); baseline excludes the null in 902 (28.5%)
+AUC: calculation 0.882 (0.866 to 0.897); logistic 0.838; forest 0.867; published method 0.757; closeness 0.736
+difference in AUC: against logistic 0.044 (0.030 to 0.057); against forest 0.015 (0.005 to 0.025); against published 0.124 (0.105 to 0.146)
+AUC by direction: gain 0.903 (0.888 to 0.917); lose 0.788 (0.741 to 0.835)
+Brier: calculation 0.0846; logistic 0.0910; forest 0.0866
+decile error: calculation 0.019; logistic 0.012; forest 0.015
+predicted minus observed: gain 0.015 (0.002 to 0.027) (n 2264); lose 0.017 (-0.006 to 0.038) (n 902)
+calibration slope, for completeness (floor 1e-4): gain 0.81; lose 0.74
+share of all status changes captured when only a share of the portfolio is updated:
+            top_10% top_20% top_30%
+calculation   0.420   0.660   0.815
+logistic      0.387   0.613   0.746
+forest        0.406   0.650   0.784
+published     0.216   0.413   0.568
+closeness     0.293   0.498   0.627
+random        0.100   0.200   0.300
+best          0.743   1.000   1.000
+
+validation set: reported beside the final set as a replication, with no criterion attached
+
+calibration by decile, by direction (primary)
+ direction decile   n predicted observed
+      gain      1 227     0.000    0.004
+      gain      2 226     0.000    0.000
+      gain      3 226     0.000    0.004
+      gain      4 227     0.000    0.000
+      gain      5 226     0.009    0.013
+      gain      6 226     0.052    0.058
+      gain      7 227     0.138    0.119
+      gain      8 226     0.266    0.235
+      gain      9 226     0.424    0.394
+      gain     10 227     0.708    0.621
+ direction decile  n predicted observed
+      lose      1 91     0.001    0.011
+      lose      2 90     0.005    0.022
+      lose      3 90     0.012    0.000
+      lose      4 90     0.029    0.022
+      lose      5 90     0.054    0.044
+      lose      6 90     0.090    0.100
+      lose      7 90     0.136    0.133
+      lose      8 90     0.205    0.233
+      lose      9 90     0.295    0.200
+      lose     10 91     0.424    0.319
+
+sensitivity analyses (primary analysis; point estimates)
+                                    cases changes   auc auc_logistic auc_forest
+binary outcomes                      2140     259 0.876        0.838      0.867
+other outcomes                       1026     167 0.889        0.838      0.865
+one new study                        1677     178 0.910        0.853      0.885
+several new studies                  1489     248 0.848        0.819      0.845
+several, sizes within a factor of 5   990     152 0.857        0.840      0.847
+several, sizes beyond a factor of 5   499      96 0.828        0.778      0.839
+five or more existing studies        1207     137 0.885        0.836      0.876
+randomised trials only                848     119 0.874        0.844      0.852
+                                    citl_gain citl_lose
+binary outcomes                         0.018     0.027
+other outcomes                          0.008    -0.002
+one new study                           0.005     0.031
+several new studies                     0.028     0.004
+several, sizes within a factor of 5     0.025     0.023
+several, sizes beyond a factor of 5     0.033    -0.042
+five or more existing studies           0.017     0.018
+randomised trials only                  0.021     0.013
+outcome with the HKSJ variance factor truncated at one (the calculation does not truncate):
+     changes same_outcome          auc    citl_gain    citl_lose 
+     439.000        0.985        0.873        0.017       -0.004 
+
+===== REML with the Wald-type interval =====
+3166 cases, 407 status changes (12.9%); baseline excludes the null in 1139 (36.0%)
+AUC: calculation 0.878 (0.862 to 0.894); logistic 0.853; forest 0.855; published method 0.857; closeness 0.809
+difference in AUC: against logistic 0.025 (0.013 to 0.037); against forest 0.023 (0.014 to 0.033); against published 0.021 (0.012 to 0.030)
+AUC by direction: gain 0.887 (0.869 to 0.902); lose 0.821 (0.778 to 0.863)
+Brier: calculation 0.0839; logistic 0.0880; forest 0.0879
+decile error: calculation 0.019; logistic 0.016; forest 0.010
+predicted minus observed: gain 0.015 (0.001 to 0.029) (n 2027); lose 0.019 (0.002 to 0.035) (n 1139)
+calibration slope, for completeness (floor 1e-4): gain 0.92; lose 0.91
+share of all status changes captured when only a share of the portfolio is updated:
+            top_10% top_20% top_30%
+calculation   0.393   0.666   0.821
+logistic      0.388   0.634   0.786
+forest        0.373   0.629   0.771
+published     0.376   0.624   0.796
+closeness     0.305   0.555   0.737
+random        0.100   0.200   0.300
+best          0.778   1.000   1.000
+
+===== REML with the HKSJ interval in every analysis =====
+3166 cases, 472 status changes (14.9%); baseline excludes the null in 866 (27.4%)
+AUC: calculation 0.893 (0.877 to 0.908); logistic 0.857; forest 0.882; published method 0.747; closeness 0.762
+difference in AUC: against logistic 0.036 (0.024 to 0.049); against forest 0.011 (0.003 to 0.019); against published 0.146 (0.126 to 0.167)
+AUC by direction: gain 0.910 (0.896 to 0.925); lose 0.810 (0.761 to 0.858)
+Brier: calculation 0.0873; logistic 0.0957; forest 0.0899
+decile error: calculation 0.016; logistic 0.021; forest 0.012
+predicted minus observed: gain 0.009 (-0.005 to 0.021) (n 2300); lose 0.010 (-0.013 to 0.030) (n 866)
+calibration slope, for completeness (floor 1e-4): gain 0.76; lose 0.77
+share of all status changes captured when only a share of the portfolio is updated:
+            top_10% top_20% top_30%
+calculation   0.428   0.678   0.831
+logistic      0.358   0.627   0.792
+forest        0.394   0.644   0.814
+published     0.148   0.362   0.538
+closeness     0.294   0.506   0.655
+random        0.100   0.200   0.300
+best          0.671   1.000   1.000
+
+===== DerSimonian-Laird with the HKSJ interval in every analysis =====
+3166 cases, 473 status changes (14.9%); baseline excludes the null in 859 (27.1%)
+AUC: calculation 0.896 (0.882 to 0.911); logistic 0.866; forest 0.889; published method 0.747; closeness 0.770
+difference in AUC: against logistic 0.030 (0.019 to 0.043); against forest 0.008 (-0.000 to 0.015); against published 0.150 (0.129 to 0.172)
+AUC by direction: gain 0.914 (0.899 to 0.927); lose 0.819 (0.774 to 0.863)
+Brier: calculation 0.0871; logistic 0.0941; forest 0.0885
+decile error: calculation 0.014; logistic 0.023; forest 0.017
+predicted minus observed: gain 0.010 (-0.004 to 0.022) (n 2307); lose 0.005 (-0.019 to 0.025) (n 859)
+calibration slope, for completeness (floor 1e-4): gain 0.80; lose 0.85
+share of all status changes captured when only a share of the portfolio is updated:
+            top_10% top_20% top_30%
+calculation   0.419   0.674   0.837
+logistic      0.362   0.641   0.808
+forest        0.410   0.660   0.827
+published     0.144   0.357   0.543
+closeness     0.296   0.510   0.668
+random        0.100   0.200   0.300
+best          0.669   1.000   1.000
+
+===== prediction interval excluding the null: status change (secondary) =====
+            excludes_at_baseline changes   auc decile_error citl_gain citl_lose
+pi_wald                    0.246     398 0.854        0.022     0.007    -0.035
+pi_hk                      0.191     446 0.880        0.019    -0.001    -0.048
+pi_cochrane                0.202     410 0.868        0.019     0.005    -0.033
+exit 0
+2026-12-01 13:59:42 -05

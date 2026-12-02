@@ -1,0 +1,7 @@
+/* Print rules of the preprint, on top of ../manuscript/style.css: a table
+   caption stays with its table and a figure with its legend. */
+p:has(+ table){break-after:avoid;break-inside:avoid}
+figure{break-after:avoid}
+/* A math font with stretchy radicals: without it the square root of a
+   fraction covers only the numerator. */
+math{font-family:"STIX Two Math",math}

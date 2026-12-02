@@ -12,7 +12,9 @@ p_status_change(
   outcome = c("binary", "other"),
   decision_threshold = 0,
   alpha = 0.05,
-  priors = status_change_priors(outcome)
+  priors = status_change_priors(outcome),
+  estimator = c("DL", "REML"),
+  interval = c("wald", "hksj", "cochrane")
 )
 }
 \arguments{
@@ -34,6 +36,19 @@ to \code{0}, the null value.}
 \item{alpha}{Two-sided significance level in \verb{(0, 1)}. Defaults to \code{0.05}.}
 
 \item{priors}{Hyperparameters as returned by \code{\link[=status_change_priors]{status_change_priors()}}.}
+
+\item{estimator}{Estimator of the between-study variance used by the
+existing and the updated analysis: \code{"DL"} (DerSimonian-Laird, the
+default) or \code{"REML"} (restricted maximum likelihood, the current default
+of RevMan).}
+
+\item{interval}{Confidence interval of the pooled estimate: \code{"wald"} (the
+default), \code{"hksj"} (Hartung-Knapp-Sidik-Jonkman, untruncated, as RevMan
+computes it) or \code{"cochrane"}, the decision tree of the Cochrane Handbook
+(section 10.10.4.4): Hartung-Knapp-Sidik-Jonkman when the estimated
+between-study variance is above zero and there are more than two studies,
+Wald-type otherwise. The rule is applied to the existing analysis and,
+again, to the updated one.}
 }
 \value{
 A list with components:
@@ -42,8 +57,11 @@ A list with components:
 threshold-exclusion status.
 \item \code{direction}: \code{"lose_exclusion"} when the existing interval excludes the
 threshold, \code{"gain_exclusion"} otherwise.
-\item \code{baseline}: the existing DerSimonian-Laird analysis (\code{estimate}, \code{se},
-\code{tau2}, \code{q}, \code{i2}, \code{excludes_threshold}).
+\item \code{baseline}: the existing analysis (\code{estimate}, \code{se}, \code{tau2}, \code{q}, \code{i2},
+\code{excludes_threshold}, and the \code{interval} it used, \code{"wald"} or
+\code{"hksj"}). With the Hartung-Knapp-Sidik-Jonkman interval \code{se} is its
+standard error, to be used with a t quantile on \code{k - 1} degrees of
+freedom.
 \item \code{k_growth}, \code{n_growth}: relative increase in studies and participants.
 }
 }
@@ -56,8 +74,7 @@ published forest plot); the new studies enter by sample size only.
 }
 \details{
 The calculation follows every step of the updated analysis, including the
-re-estimation of the between-study variance by the DerSimonian-Laird
-method, without simulation:
+re-estimation of the between-study variance, without simulation:
 \enumerate{
 \item The true between-study variance is uncertain. Its posterior combines a
 Beta prior on the true I-squared with the likelihood of Cochran's Q,
@@ -81,6 +98,21 @@ of the new studies is due to Sutton et al. (2009)
 \url{doi:10.1016/j.jclinepi.2008.04.005}, who computed it by simulation with a
 fixed heterogeneity variance.
 }
+\section{Other analyses than DerSimonian-Laird with a Wald-type interval}{
+
+The model of the future studies does not depend on how the meta-analysis
+is analysed; only the last step does. Restricted maximum likelihood has no
+explicit form: the estimate is the global maximiser of the restricted
+likelihood, found numerically at every point of the grid (the likelihood
+can have two local maxima when one study is far from the rest). It and
+the Hartung-Knapp-Sidik-Jonkman interval need sums over the
+new studies with random-effects weights, which their pooled estimate and
+internal Q do not determine; each is replaced by Q times the ratio of its
+expectation to that of Q. This is exact for one new study and for new
+studies of equal size. The priors were estimated once and are the same for
+every analysis.
+}
+
 \examples{
 # Five existing trials (log odds ratios) and two new trials known by size:
 p_status_change(
@@ -90,4 +122,15 @@ p_status_change(
   n_new = c(400, 150),
   outcome = "binary"
 )
+
+# The same update analysed as the Cochrane Handbook now recommends:
+p_status_change(
+  yi = c(-0.42, -0.10, -0.35, 0.05, -0.28),
+  sei = c(0.21, 0.18, 0.30, 0.25, 0.16),
+  ni = c(180, 240, 90, 130, 310),
+  n_new = c(400, 150),
+  outcome = "binary",
+  estimator = "REML",
+  interval = "cochrane"
+)$p_change
 }

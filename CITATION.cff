@@ -2,8 +2,9 @@ cff-version: 1.2.0
 message: "If you use revtriage, please cite it using the metadata below."
 type: software
 title: "revtriage: Pre-Extraction Surveillance and Updating Triage for Systematic Reviews"
-version: "0.1.0"
-date-released: "2026-11-27"
+version: "0.2.0"
+date-released: "2026-12-02"
+doi: "10.5281/zenodo.24763831"
 license: MIT
 repository-code: "https://github.com/jnverbel/revtriage"
 authors:

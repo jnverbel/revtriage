@@ -1,0 +1,88 @@
+198 scenarios x 600 replicates on 8 cores in 209.6 minutes
+
+== event: cochrane. By mechanism (mean over k, I2 and m)
+            scenarios observed    gap worst_gap decile   auc
+base               18    0.130  0.008     0.024  0.024 0.918
+bigger             18    0.190 -0.005    -0.060  0.032 0.894
+drift              18    0.128  0.010     0.035  0.029 0.892
+heavy              18    0.131  0.003     0.023  0.023 0.921
+noisy_var          18    0.135  0.001     0.026  0.025 0.895
+null               18    0.052  0.020     0.078  0.027 0.917
+pub_bias           18    0.122  0.008     0.032  0.024 0.921
+rare_events        18    0.103  0.005     0.026  0.022 0.915
+reversal           18    0.148 -0.009    -0.041  0.029 0.881
+strong             18    0.100  0.005     0.027  0.025 0.958
+
+== event: hk. By mechanism (mean over k, I2 and m)
+            scenarios observed    gap worst_gap decile   auc
+base               18    0.144  0.001    -0.033  0.026 0.929
+bigger             18    0.196 -0.006    -0.086  0.033 0.903
+drift              18    0.133  0.012     0.057  0.030 0.901
+heavy              18    0.142  0.001    -0.042  0.024 0.927
+noisy_var          18    0.145 -0.001    -0.041  0.026 0.905
+null               18    0.061  0.017     0.085  0.026 0.923
+pub_bias           18    0.127  0.009     0.027  0.024 0.928
+rare_events        18    0.118  0.001     0.033  0.023 0.921
+reversal           18    0.153 -0.007    -0.055  0.029 0.890
+strong             18    0.107  0.003     0.016  0.025 0.960
+
+== event: wald. By mechanism (mean over k, I2 and m)
+            scenarios observed    gap worst_gap decile   auc
+base               18    0.111  0.013     0.031  0.024 0.907
+bigger             18    0.170  0.003     0.022  0.032 0.886
+drift              18    0.113  0.011     0.040  0.031 0.880
+heavy              18    0.110  0.011     0.031  0.028 0.916
+noisy_var          18    0.120  0.007     0.035  0.032 0.890
+null               18    0.063  0.031     0.131  0.040 0.885
+pub_bias           18    0.090  0.013     0.051  0.023 0.905
+rare_events        18    0.097  0.010     0.038  0.022 0.906
+reversal           18    0.137 -0.012    -0.047  0.031 0.857
+strong             18    0.066  0.010     0.019  0.024 0.958
+
+== event: pi_cochrane. By mechanism (mean over k, I2 and m)
+            scenarios observed    gap worst_gap decile   auc
+base               18    0.111  0.007     0.021  0.021 0.896
+bigger             18    0.171 -0.007    -0.076  0.045 0.841
+drift              18    0.120 -0.002    -0.026  0.028 0.880
+heavy              18    0.121  0.001     0.026  0.025 0.888
+noisy_var          18    0.118  0.000    -0.031  0.025 0.878
+null               18    0.042  0.007     0.042  0.014 0.961
+pub_bias           18    0.121 -0.005     0.035  0.027 0.897
+rare_events        18    0.093  0.004     0.024  0.020 0.907
+reversal           18    0.126 -0.010    -0.038  0.022 0.886
+strong             18    0.124  0.009     0.056  0.032 0.909
+
+== decision tree: base mechanism by number of existing studies, true I2 and number of new studies
+   scenarios observed   gap worst_gap decile   auc
+3          6    0.206 0.001     0.014  0.034 0.900
+6          6    0.121 0.008     0.024  0.023 0.916
+15         6    0.062 0.013     0.020  0.015 0.938
+    scenarios observed    gap worst_gap decile   auc
+0           6    0.118  0.014     0.024  0.029 0.914
+0.3         6    0.124  0.010     0.021  0.022 0.919
+0.6         6    0.147 -0.001    -0.012  0.020 0.921
+  scenarios observed   gap worst_gap decile   auc
+1         9    0.095 0.005     0.017  0.019 0.938
+3         9    0.164 0.010     0.024  0.029 0.898
+
+== decision tree: base mechanism with many new studies
+   scenarios observed    gap worst_gap decile   auc
+6          9    0.232 -0.005    -0.038  0.045 0.879
+10         9    0.264  0.007     0.037  0.046 0.869
+
+== decision tree: the published method scored against it, by mechanism (gap, AUC), next to the generalised calculation
+            gap_published auc_published    gap   auc brier_published brier
+base               -0.006         0.813  0.008 0.918           0.102 0.069
+bigger             -0.016         0.793 -0.005 0.894           0.132 0.097
+drift              -0.005         0.794  0.010 0.892           0.106 0.081
+heavy              -0.010         0.832  0.003 0.921           0.098 0.069
+noisy_var          -0.009         0.806  0.001 0.895           0.104 0.078
+null                0.041         0.859  0.020 0.917           0.055 0.044
+pub_bias           -0.020         0.807  0.008 0.921           0.104 0.066
+rare_events         0.003         0.860  0.005 0.915           0.077 0.063
+reversal           -0.023         0.783 -0.009 0.881           0.118 0.087
+strong             -0.026         0.886  0.005 0.958           0.077 0.043
+
+scenarios where the generalised calculation has the better Brier score against the decision tree: 197 of 198
+largest Monte Carlo standard error of an observed frequency: 0.0201
+exit 0

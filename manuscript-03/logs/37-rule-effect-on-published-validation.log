@@ -1,0 +1,42 @@
+2026-12-01 14:15:20 -05
+Rscript analysis/37-rule-effect-on-published.R validation 8 --open-sealed
+commit b6dd6506ef1c88e48a3fe35e57fbc193789d0c44
+validation reviews: 8949 meta-analyses with 2+ studies and no repeated study, from 1047 reviews
+
+by number of studies (percentages; lose and gain are among the classic significant and non-significant)
+         n significant_classic significant_tree lose_tree gain_tree lose_always
+2     3435                25.3             25.3       0.0       0.0        74.1
+3     1865                29.5             18.7      37.9       0.5        55.0
+4     1038                33.9             24.9      28.1       0.7        37.8
+5      661                39.3             30.4      23.1       0.2        27.3
+6-9   1105                46.2             36.1      22.7       0.8        24.5
+10-19  675                53.3             49.2       9.4       1.9         9.4
+20+    170                71.2             68.8       3.3       0.0         3.3
+      lose_reml_wald variance_above_zero
+2                0.0                40.5
+3                4.2                47.9
+4                3.1                53.1
+5                4.6                55.4
+6-9              6.3                64.3
+10-19            2.5                70.2
+20+              2.5                80.0
+
+all, and with three or more studies
+                 n significant_classic significant_tree lose_tree gain_tree
+all           8949                33.8             28.2      17.3       0.4
+three_or_more 5514                39.1             30.0      24.2       0.7
+              lose_always lose_reml_wald variance_above_zero
+all                  43.5            3.0                50.5
+three_or_more        31.1            4.2                56.8
+
+three or more studies, by type of outcome
+          n significant_classic significant_tree lose_tree gain_tree
+binary 3638                36.6             29.6      20.4       0.7
+other  1876                43.9             30.9      30.5       0.7
+       lose_always lose_reml_wald variance_above_zero
+binary        27.8            3.5                52.1
+other         36.5            5.3                65.9
+
+three or more studies: 522 of 2154 classic significant results are not significant under the decision tree (24.2%; 22.4 to 26.1, ignoring clustering by review)
+exit 0
+2026-12-01 14:15:24 -05

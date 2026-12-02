@@ -1,0 +1,62 @@
+REML against metafor on 300 updated meta-analyses: largest difference in tau2 1.74e-03 of the median within-study variance; same status in all
+package against this library on 100 cases, six analyses: largest difference 2.9e-11
+
+status changes among the development cases, by analysis:
+         DL.chg_wald            DL.chg_hk      DL.chg_cochrane 
+              0.1302               0.1536               0.1403 
+      DL.chg_pi_wald         DL.chg_pi_hk   DL.chg_pi_cochrane 
+              0.1217               0.1298               0.1207 
+       REML.chg_wald          REML.chg_hk    REML.chg_cochrane 
+              0.1292               0.1542               0.1426 
+    REML.chg_pi_wald       REML.chg_pi_hk REML.chg_pi_cochrane 
+              0.1241               0.1298               0.1241 
+baseline significant: DL+Wald 0.355, DL+HKSJ 0.243, REML+Wald 0.349, REML+Cochrane rule 0.264
+baseline with a REML estimate above zero (the tree then recommends HKSJ): 0.533
+same outcome as DL+Wald: REML+Wald 0.964, REML+Cochrane rule 0.878, DL+HKSJ 0.820
+
+DL scored on 8251 cases in 1.1 min
+generalised calculation, DL and Wald, against the frozen scores: largest difference 0.00e+00
+REML scored on 8251 cases in 11.9 min
+
+DL + Wald (the published method; reference): 8251 cases, 1074 changes (13.0%)
+  AUC 0.880 (0.871 to 0.889); simple model (cross-validated) 0.860; difference 0.020 (0.014 to 0.026)
+  decile error 0.014 (simple 0.005); predicted minus observed: gain +0.016 (n 5324), lose +0.008 (n 2927)
+  AUC with one new study 0.891 (n 4369); with several 0.863 (n 3882); gain 0.895; lose 0.833
+
+DL + HKSJ always: 8251 cases, 1267 changes (15.4%)
+  AUC 0.903 (0.895 to 0.911); simple model (cross-validated) 0.860; difference 0.043 (0.036 to 0.051)
+  published method (DL + Wald probabilities) against this outcome: AUC 0.744
+  decile error 0.015 (simple 0.011); predicted minus observed: gain +0.014 (n 6250), lose -0.001 (n 2001)
+  AUC with one new study 0.923 (n 4369); with several 0.878 (n 3882); gain 0.919; lose 0.823
+
+DL + Cochrane rule: 8251 cases, 1158 changes (14.0%)
+  AUC 0.899 (0.890 to 0.906); simple model (cross-validated) 0.855; difference 0.044 (0.037 to 0.051)
+  published method (DL + Wald probabilities) against this outcome: AUC 0.761
+  decile error 0.013 (simple 0.006); predicted minus observed: gain +0.017 (n 6144), lose -0.009 (n 2107)
+  AUC with one new study 0.917 (n 4369); with several 0.876 (n 3882); gain 0.920; lose 0.815
+
+REML + Wald: 8251 cases, 1066 changes (12.9%)
+  AUC 0.879 (0.869 to 0.888); simple model (cross-validated) 0.857; difference 0.023 (0.016 to 0.029)
+  published method (DL + Wald probabilities) against this outcome: AUC 0.863
+  decile error 0.016 (simple 0.007); predicted minus observed: gain +0.022 (n 5368), lose +0.003 (n 2883)
+  AUC with one new study 0.895 (n 4369); with several 0.858 (n 3882); gain 0.896; lose 0.827
+
+REML + HKSJ always: 8251 cases, 1272 changes (15.4%)
+  AUC 0.903 (0.895 to 0.911); simple model (cross-validated) 0.864; difference 0.040 (0.033 to 0.047)
+  published method (DL + Wald probabilities) against this outcome: AUC 0.749
+  decile error 0.015 (simple 0.012); predicted minus observed: gain +0.013 (n 6233), lose +0.000 (n 2018)
+  AUC with one new study 0.922 (n 4369); with several 0.879 (n 3882); gain 0.918; lose 0.824
+
+REML + Cochrane rule (what the guidance recommends): 8251 cases, 1177 changes (14.3%)
+  AUC 0.893 (0.884 to 0.901); simple model (cross-validated) 0.853; difference 0.040 (0.032 to 0.047)
+  published method (DL + Wald probabilities) against this outcome: AUC 0.768
+  decile error 0.014 (simple 0.008); predicted minus observed: gain +0.016 (n 6070), lose -0.004 (n 2181)
+  AUC with one new study 0.909 (n 4369); with several 0.872 (n 3882); gain 0.914; lose 0.809
+
+prediction interval excluding zero: status change, by analysis
+  DL   pi_wald      excludes zero at baseline 0.231; changes 1004 (12.2%); AUC 0.874; decile error 0.010; predicted minus observed: gain +0.012, lose -0.048 (n 1905)
+  DL   pi_hk        excludes zero at baseline 0.171; changes 1071 (13.0%); AUC 0.888; decile error 0.014; predicted minus observed: gain +0.007, lose -0.041 (n 1408)
+  REML pi_wald      excludes zero at baseline 0.232; changes 1024 (12.4%); AUC 0.865; decile error 0.015; predicted minus observed: gain +0.011, lose -0.045 (n 1912)
+  REML pi_hk        excludes zero at baseline 0.172; changes 1071 (13.0%); AUC 0.889; decile error 0.013; predicted minus observed: gain +0.006, lose -0.038 (n 1418)
+  REML pi_cochrane  excludes zero at baseline 0.192; changes 1024 (12.4%); AUC 0.879; decile error 0.011; predicted minus observed: gain +0.008, lose -0.040 (n 1581)
+exit 0
